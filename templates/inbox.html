@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client Inbox</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="portal-body">
+    <main class="mail-shell">
+      <header class="mail-header">
+        <div>
+          <p class="eyebrow">Simulated client inbox</p>
+          <h1>Barclays onboarding mailbox</h1>
+          <p>Emails sent by the KYB agent arrive here. This is the client's side of the demo, separate from the compliance console.</p>
+        </div>
+        <a class="secondary link-button" href="/" target="_blank" rel="noreferrer">Open compliance console</a>
+      </header>
+      <section class="panel inbox-page-panel">
+        <div class="panel-head">
+          <h2>Inbox</h2>
+          <button id="refresh-inbox" class="ghost">Refresh</button>
+        </div>
+        <div id="inbox-list" class="inbox-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/inbox.js"></script>
+  </body>
+</html>

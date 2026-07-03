@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client KYB Portal</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="portal-body">
+    <main class="portal-shell">
+      <section class="portal-intro">
+        <p class="eyebrow">GoCardless Enterprise KYB</p>
+        <h1 id="portal-title">Client intake</h1>
+        <p id="portal-subtitle">
+          Submit preliminary onboarding details for the compliance review. This portal is tokenized for the demo.
+        </p>
+      </section>
+
+      <form id="portal-form" class="portal-form panel">
+        <div class="form-grid">
+          <label>
+            Company name
+            <input name="company_name" readonly />
+          </label>
+          <label>
+            Company number
+            <input name="company_number" readonly />
+          </label>
+          <label>
+            Contact name
+            <input name="contact_name" value="Amelia Roberts" required />
+          </label>
+          <label>
+            Contact email
+            <input name="contact_email" type="email" value="amelia.roberts@barclays.example" required />
+          </label>
+          <label>
+            Contact role
+            <input name="contact_role" value="Director, Digital Lending Operations" required />
+          </label>
+          <label>
+            Regulatory confirmation
+            <input name="regulatory_confirmation" value="Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676." required />
+          </label>
+          <label class="wide">
+            Requested use case
+            <textarea name="use_case" rows="3" required>Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.</textarea>
+          </label>
+          <label>
+            Expected monthly Direct Debit volume
+            <input name="monthly_volume" value="45,000 collections" required />
+          </label>
+          <label>
+            Expected monthly value
+            <input name="monthly_value" value="GBP 68,000,000" required />
+          </label>
+          <label>
+            Average transaction
+            <input name="average_transaction" value="GBP 1,500" required />
+          </label>
+          <label>
+            Borrower/customer countries
+            <input name="customer_countries" value="United Kingdom only" required />
+          </label>
+          <label class="wide">
+            Nominated settlement account
+            <input name="nominated_account" value="Barclays Bank UK PLC operating account ending 2042, proof available on request" />
+          </label>
+          <label class="wide">
+            Supporting notes / documents
+            <textarea name="supporting_notes" rows="4">The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.</textarea>
+          </label>
+        </div>
+        <label class="consent-line">
+          <input name="consent" type="checkbox" checked />
+          <span>I confirm I am authorised to submit this information and consent to automated background checks for KYB review. Data will be treated confidentially and GoCardless may contact us for more information.</span>
+        </label>
+        <div class="portal-actions">
+          <button type="submit" class="primary">Submit to compliance</button>
+          <span id="portal-result" class="muted"></span>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      window.PORTAL_TOKEN = "__TOKEN__";
+    </script>
+    <script src="/static/portal.js"></script>
+  </body>
+</html>

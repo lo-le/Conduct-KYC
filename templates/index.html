@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conduct KYB Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <img class="anime-analyst" src="/static/anime-analyst.png" alt="Anime compliance analyst" />
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="mark">C</div>
+          <div>
+            <h1>Conduct KYB</h1>
+            <p>GoCardless enterprise onboarding</p>
+          </div>
+        </div>
+
+        <section class="panel compact">
+          <div class="panel-head">
+            <h2>New Case</h2>
+          </div>
+          <form id="new-case-form" class="stack">
+            <label>
+              Company
+              <input name="company_name" value="Barclays Bank UK PLC" />
+            </label>
+            <label>
+              Company number
+              <input name="company_number" value="09740322" />
+            </label>
+            <label>
+              Requested service
+              <input name="service_requested" value="GoCardless Direct Debit collection" />
+            </label>
+            <label>
+              Use case
+              <input name="use_case" value="Scheduled SME loan repayment collection" />
+            </label>
+            <button type="submit" class="primary">Create case and send invite</button>
+          </form>
+        </section>
+
+        <section class="panel compact queue-panel">
+          <div class="panel-head">
+            <h2>Case Queue</h2>
+            <button id="refresh-btn" class="ghost">Refresh</button>
+          </div>
+          <div id="case-list" class="case-list"></div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Event-triggered local AI agent</p>
+            <h2 id="page-title">Enterprise KYB Review</h2>
+          </div>
+          <div class="top-actions">
+            <a class="secondary link-button" href="/inbox" target="_blank" rel="noreferrer">Open client inbox</a>
+            <button id="verify-audit" class="secondary">Verify audit chain</button>
+            <span id="audit-result" class="status-chip neutral">waiting</span>
+          </div>
+        </header>
+
+        <section id="home-view" class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Demo scenario</p>
+            <h3>Barclays Bank UK PLC applies to use GoCardless for SME loan repayment collections.</h3>
+            <p>
+              The analyst sends one intake link. When the client submits the portal form, the local agent
+              gathers evidence, fills the KYB checklist, requests missing neutral information, and routes
+              regulated financial-services risk to human review.
+            </p>
+            <button id="hero-create" class="primary">Start Barclays case</button>
+          </div>
+          <div class="process-strip">
+            <div><span>1</span>Compliance sends invite</div>
+            <div><span>2</span>Client submits portal</div>
+            <div><span>3</span>Agent scans evidence</div>
+            <div><span>4</span>Human reviews decision pack</div>
+          </div>
+        </section>
+
+        <section id="case-view" class="case-view hidden">
+          <div class="case-header panel">
+            <div>
+              <p class="eyebrow" id="case-kicker">Case</p>
+              <h3 id="case-title"></h3>
+              <p id="case-subtitle" class="muted"></p>
+            </div>
+            <div class="case-actions">
+              <button id="send-invite" class="secondary">Send invite</button>
+              <button id="run-agent" class="primary">Run agent scan</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric panel">
+              <span>Risk score</span>
+              <strong id="risk-score">0</strong>
+              <small id="risk-band">Not started</small>
+            </div>
+            <div class="metric panel">
+              <span>Case state</span>
+              <strong id="case-status">Draft</strong>
+              <small id="case-updated">-</small>
+            </div>
+            <div class="metric panel">
+              <span>Open items</span>
+              <strong id="open-items">0</strong>
+              <small>client, agent or human review</small>
+            </div>
+            <div class="metric panel">
+              <span>OpenAI</span>
+              <strong id="openai-state">Fallback</strong>
+              <small>set OPENAI_API_KEY to enable memoing</small>
+            </div>
+          </div>
+
+          <div class="main-grid">
+            <section class="panel checklist-panel">
+              <div class="panel-head">
+                <h2>KYB Checklist</h2>
+                <span class="small-note">Every satisfied item must cite evidence.</span>
+              </div>
+              <div id="checklist" class="checklist"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Recommendation</h2>
+              </div>
+              <p id="recommendation" class="recommendation"></p>
+              <div id="latest-memo" class="memo"></div>
+              <div class="chat-box">
+                <div class="panel-head">
+                  <h2>Case Chat</h2>
+                </div>
+                <div id="chat-log" class="chat-log"></div>
+                <form id="chat-form" class="chat-form">
+                  <input name="question" placeholder="Ask why this is medium risk..." />
+                  <button class="secondary">Ask</button>
+                </form>
+              </div>
+            </section>
+          </div>
+
+          <div class="main-grid lower">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Evidence Graph</h2>
+                <span class="small-note">Checklist to evidence to source.</span>
+              </div>
+              <div id="evidence-graph" class="evidence-graph"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Timeline</h2>
+              </div>
+              <div id="timeline" class="timeline"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

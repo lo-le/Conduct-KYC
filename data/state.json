@@ -1,0 +1,2967 @@
+{
+  "cases": {
+    "case_e5a94e89": {
+      "id": "case_e5a94e89",
+      "company_name": "Barclays Bank UK PLC",
+      "company_number": "09740322",
+      "service_requested": "GoCardless Direct Debit collection",
+      "use_case": "Scheduled SME loan repayment collection",
+      "analyst_email": "enterprise-kyb@gocardless.example",
+      "status": "needs_human_review",
+      "portal_token": "UJhQo3vn7oVHojGHsbshgMAf",
+      "created_at": "2026-07-02T18:52:02+00:00",
+      "updated_at": "2026-07-02T19:37:08+00:00",
+      "client_submission": {
+        "contact_name": "Amelia Roberts",
+        "contact_email": "amelia.roberts@barclays.example",
+        "contact_role": "Director, Digital Lending Operations",
+        "company_name": "Barclays Bank UK PLC",
+        "company_number": "09740322",
+        "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+        "monthly_volume": "45,000 collections",
+        "monthly_value": "GBP 68,000,000",
+        "average_transaction": "GBP 1,500",
+        "customer_countries": "United Kingdom only",
+        "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+        "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+        "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+        "consent": true,
+        "submitted_at": "2026-07-02T19:04:08+00:00",
+        "source": "client_portal"
+      },
+      "checklist": [
+        {
+          "id": "entity_identity",
+          "label": "Legal entity identity",
+          "question": "Can the applicant's legal name, company number, address, type and status be verified?",
+          "regulation": "MLR 2017 Reg. 28 customer due diligence; JMLSG corporate customer identification",
+          "weight": 12,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House confirms the legal entity, company number, active status, registered office and banking SIC code.",
+          "evidence_ids": [
+            "ev_244eb4cd"
+          ],
+          "confidence": 96,
+          "next_action": "No client action needed."
+        },
+        {
+          "id": "company_good_standing",
+          "label": "Company status and filings",
+          "question": "Is the company active and are filing/confirmation signals acceptable?",
+          "regulation": "Risk-based CDD record under MLR 2017 Reg. 28",
+          "weight": 8,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "The company is active and has recent accounts and confirmation-statement signals in Companies House evidence.",
+          "evidence_ids": [
+            "ev_244eb4cd"
+          ],
+          "confidence": 88,
+          "next_action": "Monitor future filing changes."
+        },
+        {
+          "id": "regulatory_authorisation",
+          "label": "Regulatory authorisation",
+          "question": "Is the financial-services customer authorised or registered for the stated activity?",
+          "regulation": "MLR 2017 Reg. 28 and enhanced checks for regulated financial-services customers",
+          "weight": 14,
+          "required_evidence": [
+            "regulatory_register"
+          ],
+          "status": "satisfied",
+          "reason": "FCA/Register evidence and Barclays public disclosure identify Barclays Bank UK PLC as a regulated bank with FRN 759676.",
+          "evidence_ids": [
+            "ev_ae79511e"
+          ],
+          "confidence": 86,
+          "next_action": "Human can open FCA source to verify permissions before approval."
+        },
+        {
+          "id": "ownership_control",
+          "label": "Ownership and control",
+          "question": "Can ownership/control be traced and explained, including PSC or parent-company control?",
+          "regulation": "MLR 2017 Reg. 28 beneficial owner identification; PSC regime",
+          "weight": 14,
+          "required_evidence": [
+            "psc_register"
+          ],
+          "status": "satisfied",
+          "reason": "PSC evidence identifies Barclays PLC as the active controlling entity with 75% or more shares/voting rights and director appointment rights.",
+          "evidence_ids": [
+            "ev_f70d4e20"
+          ],
+          "confidence": 89,
+          "next_action": "For production, continue tracing group control to listed-company governance records."
+        },
+        {
+          "id": "directors_officers",
+          "label": "Directors and senior officers",
+          "question": "Are current directors/officers identified for screening and accountability review?",
+          "regulation": "JMLSG corporate customer guidance; risk-based CDD",
+          "weight": 8,
+          "required_evidence": [
+            "officers_register"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House officers page identifies current officers for screening and accountability review.",
+          "evidence_ids": [
+            "ev_ea89d84a"
+          ],
+          "confidence": 82,
+          "next_action": "Screen full officer list in production connector."
+        },
+        {
+          "id": "product_use_case",
+          "label": "Product use case",
+          "question": "Is the requested GoCardless use specific, plausible and consistent with the business?",
+          "regulation": "MLR 2017 Reg. 28 nature and purpose of relationship",
+          "weight": 12,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client described a specific Direct Debit use case: scheduled SME loan repayments, consistent with bank SIC/regulatory evidence.",
+          "evidence_ids": [
+            "ev_ae968aa8",
+            "ev_244eb4cd"
+          ],
+          "confidence": 86,
+          "next_action": "Review restricted activity policy before approval."
+        },
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "question": "Does the requested service fall inside GoCardless policy or require enterprise approval?",
+          "regulation": "GoCardless restricted activities policy; internal acceptance policy",
+          "weight": 14,
+          "required_evidence": [
+            "gocardless_restrictions",
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Loan repayment collection for a regulated bank is plausible, but financial-services activity requires enterprise policy approval under GoCardless restrictions.",
+          "evidence_ids": [
+            "ev_b5aa073d",
+            "ev_ae968aa8"
+          ],
+          "confidence": 74,
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "transaction_profile",
+          "label": "Expected transaction profile",
+          "question": "Are volumes, values, geographies and customer types understood enough to monitor activity?",
+          "regulation": "MLR 2017 Reg. 28 ongoing monitoring and purpose of relationship",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client provided expected monthly value and customer geography for monitoring setup.",
+          "evidence_ids": [
+            "ev_ae968aa8"
+          ],
+          "confidence": 78,
+          "next_action": "Set monitoring thresholds from declared profile."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "question": "Has the customer provided proof/control details for the payout account?",
+          "regulation": "GoCardless merchant verification and settlement controls",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Client provided nominated account details, but proof/control verification still needs review.",
+          "evidence_ids": [
+            "ev_ae968aa8",
+            "ev_07a8ca22"
+          ],
+          "confidence": 65,
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "sanctions_screening",
+          "label": "Sanctions screening",
+          "question": "Have the entity and key connected parties been screened for sanctions exposure?",
+          "regulation": "UK financial sanctions obligations; MLR 2017 screening controls",
+          "weight": 18,
+          "required_evidence": [
+            "screening"
+          ],
+          "hard_stop": true,
+          "status": "satisfied",
+          "reason": "Demo sanctions connector found no sanctions match for entity and sampled current officers.",
+          "evidence_ids": [
+            "ev_d056cdc1"
+          ],
+          "confidence": 79,
+          "next_action": "Production should run full entity, group and officer screening before decision."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "question": "Have relevant individuals been screened for PEP/RCA exposure?",
+          "regulation": "MLR 2017 Reg. 35 politically exposed persons",
+          "weight": 12,
+          "required_evidence": [
+            "screening"
+          ],
+          "status": "pending_human_review",
+          "reason": "PEP screening is not a simple pass/fail for a major bank board. No sanctions hard stop, but senior-person review should be documented.",
+          "evidence_ids": [
+            "ev_d056cdc1"
+          ],
+          "confidence": 62,
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "question": "Has credible adverse media been checked and triaged?",
+          "regulation": "Risk-based AML CDD and EDD assessment",
+          "weight": 12,
+          "required_evidence": [
+            "adverse_media"
+          ],
+          "status": "pending_human_review",
+          "reason": "Major regulated banks can have conduct/regulatory history. The agent flags adverse media for human triage rather than treating it as a rejection.",
+          "evidence_ids": [
+            "ev_fe5441ee"
+          ],
+          "confidence": 61,
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "client_consent",
+          "label": "Client notice and consent",
+          "question": "Has the applicant accepted automated checks and confidentiality/data-use wording?",
+          "regulation": "UK GDPR transparency and lawful processing notice",
+          "weight": 6,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client accepted automated checks, confidentiality and contact-for-more-information wording in the portal.",
+          "evidence_ids": [
+            "ev_ae968aa8"
+          ],
+          "confidence": 96,
+          "next_action": "No action."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "question": "Has an analyst or senior approver made the final decision?",
+          "regulation": "Risk-based governance; no autonomous rejection or final approval for high-risk cases",
+          "weight": 20,
+          "required_evidence": [],
+          "human_only": true,
+          "status": "pending_human_review",
+          "reason": "This high-value regulated financial-services customer cannot be finally approved by the agent.",
+          "evidence_ids": [],
+          "confidence": 100,
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev_a96aa427",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_1cf004ed",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_2b654fd6",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_457f88c9",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_9a19708c",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_e1e29d8e",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_5f1bea3e",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_5ac8aaf2",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_4db0d2f2",
+          "created_at": "2026-07-02T18:52:02+00:00",
+          "content_hash": "80dcb5cd2cfdf033c29ee08336dc055a899c201cf549449e382eb7d1e0f4307e",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "Collections are for Barclays-originated SME loans only.",
+            "consent": true,
+            "submitted_at": "2026-07-02T18:52:02+00:00",
+            "source": "client_portal"
+          }
+        },
+        {
+          "id": "ev_1b4ad8be",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_3725ece6",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_8973deac",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_bb10d881",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_f29089f5",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_f87c6299",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_01691002",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_2f6c5dfe",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_1e0adaed",
+          "created_at": "2026-07-02T19:04:08+00:00",
+          "content_hash": "fcbc23b730ca34872f3226dcef47ffda72f36f5e90b39e0639e54d486b1f4540",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T19:04:08+00:00",
+            "source": "client_portal"
+          }
+        },
+        {
+          "id": "ev_244eb4cd",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_ea89d84a",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_f70d4e20",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_ae79511e",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_b5aa073d",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_07a8ca22",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_d056cdc1",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_fe5441ee",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_ae968aa8",
+          "created_at": "2026-07-02T19:37:08+00:00",
+          "content_hash": "fcbc23b730ca34872f3226dcef47ffda72f36f5e90b39e0639e54d486b1f4540",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T19:04:08+00:00",
+            "source": "client_portal"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "id": "evt_86334ab1",
+          "at": "2026-07-02T18:52:02+00:00",
+          "actor": "agent",
+          "event": "email_sent",
+          "detail": "Simulated email sent to barclays.enterprise-onboarding@example.com: KYB intake request for Barclays Bank UK PLC"
+        },
+        {
+          "id": "evt_077d98b9",
+          "at": "2026-07-02T18:52:02+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_8498f7d8",
+          "at": "2026-07-02T18:52:02+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_5ffad837",
+          "at": "2026-07-02T18:52:02+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: High."
+        },
+        {
+          "id": "evt_ba604d89",
+          "at": "2026-07-02T19:04:08+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_21bd5e0e",
+          "at": "2026-07-02T19:04:08+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_17cdb72c",
+          "at": "2026-07-02T19:04:08+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: High."
+        },
+        {
+          "id": "evt_432b4d9d",
+          "at": "2026-07-02T19:37:08+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by manual_compliance_ui."
+        },
+        {
+          "id": "evt_bc9b42c9",
+          "at": "2026-07-02T19:37:08+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        }
+      ],
+      "agent_runs": [
+        {
+          "id": "run_c8e55c31",
+          "at": "2026-07-02T19:37:08+00:00",
+          "trigger": "manual_compliance_ui",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        },
+        {
+          "id": "run_01641dce",
+          "at": "2026-07-02T19:04:08+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is High with score 73. Recommendation: Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        },
+        {
+          "id": "run_b6abc5a4",
+          "at": "2026-07-02T18:52:02+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is High with score 73. Recommendation: Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        }
+      ],
+      "risk": {
+        "score": 29,
+        "band": "Medium",
+        "pending_items": 0,
+        "review_items": 5,
+        "blockers": []
+      },
+      "recommendation": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "missing_items": [
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "status": "pending_human_review",
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "status": "pending_human_review",
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "status": "pending_human_review",
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "status": "pending_human_review",
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "status": "pending_human_review",
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "human_decision": null
+    },
+    "case_3314e099": {
+      "id": "case_3314e099",
+      "company_name": "Barclays Bank UK PLC",
+      "company_number": "09740322",
+      "service_requested": "GoCardless Direct Debit collection",
+      "use_case": "Scheduled SME loan repayment collection",
+      "analyst_email": "enterprise-kyb@gocardless.example",
+      "status": "awaiting_client",
+      "portal_token": "KKGFEgxR4mrTdG5UozEGfc6T",
+      "created_at": "2026-07-02T19:07:16+00:00",
+      "updated_at": "2026-07-02T19:07:16+00:00",
+      "client_submission": null,
+      "checklist": [
+        {
+          "id": "entity_identity",
+          "label": "Legal entity identity",
+          "question": "Can the applicant's legal name, company number, address, type and status be verified?",
+          "regulation": "MLR 2017 Reg. 28 customer due diligence; JMLSG corporate customer identification",
+          "weight": 12,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "company_good_standing",
+          "label": "Company status and filings",
+          "question": "Is the company active and are filing/confirmation signals acceptable?",
+          "regulation": "Risk-based CDD record under MLR 2017 Reg. 28",
+          "weight": 8,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "regulatory_authorisation",
+          "label": "Regulatory authorisation",
+          "question": "Is the financial-services customer authorised or registered for the stated activity?",
+          "regulation": "MLR 2017 Reg. 28 and enhanced checks for regulated financial-services customers",
+          "weight": 14,
+          "required_evidence": [
+            "regulatory_register"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "ownership_control",
+          "label": "Ownership and control",
+          "question": "Can ownership/control be traced and explained, including PSC or parent-company control?",
+          "regulation": "MLR 2017 Reg. 28 beneficial owner identification; PSC regime",
+          "weight": 14,
+          "required_evidence": [
+            "psc_register"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "directors_officers",
+          "label": "Directors and senior officers",
+          "question": "Are current directors/officers identified for screening and accountability review?",
+          "regulation": "JMLSG corporate customer guidance; risk-based CDD",
+          "weight": 8,
+          "required_evidence": [
+            "officers_register"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "product_use_case",
+          "label": "Product use case",
+          "question": "Is the requested GoCardless use specific, plausible and consistent with the business?",
+          "regulation": "MLR 2017 Reg. 28 nature and purpose of relationship",
+          "weight": 12,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "question": "Does the requested service fall inside GoCardless policy or require enterprise approval?",
+          "regulation": "GoCardless restricted activities policy; internal acceptance policy",
+          "weight": 14,
+          "required_evidence": [
+            "gocardless_restrictions",
+            "client_submission"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "transaction_profile",
+          "label": "Expected transaction profile",
+          "question": "Are volumes, values, geographies and customer types understood enough to monitor activity?",
+          "regulation": "MLR 2017 Reg. 28 ongoing monitoring and purpose of relationship",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "question": "Has the customer provided proof/control details for the payout account?",
+          "regulation": "GoCardless merchant verification and settlement controls",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "sanctions_screening",
+          "label": "Sanctions screening",
+          "question": "Have the entity and key connected parties been screened for sanctions exposure?",
+          "regulation": "UK financial sanctions obligations; MLR 2017 screening controls",
+          "weight": 18,
+          "required_evidence": [
+            "screening"
+          ],
+          "hard_stop": true,
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "question": "Have relevant individuals been screened for PEP/RCA exposure?",
+          "regulation": "MLR 2017 Reg. 35 politically exposed persons",
+          "weight": 12,
+          "required_evidence": [
+            "screening"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "question": "Has credible adverse media been checked and triaged?",
+          "regulation": "Risk-based AML CDD and EDD assessment",
+          "weight": 12,
+          "required_evidence": [
+            "adverse_media"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "client_consent",
+          "label": "Client notice and consent",
+          "question": "Has the applicant accepted automated checks and confidentiality/data-use wording?",
+          "regulation": "UK GDPR transparency and lawful processing notice",
+          "weight": 6,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "question": "Has an analyst or senior approver made the final decision?",
+          "regulation": "Risk-based governance; no autonomous rejection or final approval for high-risk cases",
+          "weight": 20,
+          "required_evidence": [],
+          "human_only": true,
+          "status": "not_started",
+          "reason": "Waiting for client intake or agent scan.",
+          "evidence_ids": [],
+          "confidence": 0,
+          "next_action": "Trigger the KYB agent when intake data is available."
+        }
+      ],
+      "evidence": [],
+      "timeline": [
+        {
+          "id": "evt_2275b984",
+          "at": "2026-07-02T19:07:16+00:00",
+          "actor": "agent",
+          "event": "email_sent",
+          "detail": "Simulated email sent to barclays.enterprise-onboarding@example.com: KYB intake request for Barclays Bank UK PLC"
+        }
+      ],
+      "agent_runs": [],
+      "risk": {
+        "score": null,
+        "band": "Unassessed",
+        "pending_items": 0,
+        "review_items": 0,
+        "blockers": []
+      },
+      "recommendation": "Send the client intake invitation to begin KYB.",
+      "missing_items": [],
+      "human_decision": null
+    },
+    "case_1a9c3fa9": {
+      "id": "case_1a9c3fa9",
+      "company_name": "Barclays Bank UK PLC",
+      "company_number": "09740322",
+      "service_requested": "GoCardless Direct Debit collection",
+      "use_case": "Scheduled SME loan repayment collection",
+      "analyst_email": "enterprise-kyb@gocardless.example",
+      "status": "needs_human_review",
+      "portal_token": "hqXgYqpJMr3EpQlBp7eBcNqW",
+      "created_at": "2026-07-02T19:35:02+00:00",
+      "updated_at": "2026-07-02T20:18:10+00:00",
+      "client_submission": {
+        "contact_name": "Amelia Roberts",
+        "contact_email": "amelia.roberts@barclays.example",
+        "contact_role": "Director, Digital Lending Operations",
+        "company_name": "Barclays Bank UK PLC",
+        "company_number": "09740322",
+        "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+        "monthly_volume": "45,000 collections",
+        "monthly_value": "GBP 68,000,000",
+        "average_transaction": "GBP 1,500",
+        "customer_countries": "United Kingdom only",
+        "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+        "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+        "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+        "consent": true,
+        "submitted_at": "2026-07-02T20:18:10+00:00",
+        "source": "client_portal"
+      },
+      "checklist": [
+        {
+          "id": "entity_identity",
+          "label": "Legal entity identity",
+          "question": "Can the applicant's legal name, company number, address, type and status be verified?",
+          "regulation": "MLR 2017 Reg. 28 customer due diligence; JMLSG corporate customer identification",
+          "weight": 12,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House confirms the legal entity, company number, active status, registered office and banking SIC code.",
+          "evidence_ids": [
+            "ev_ab218717"
+          ],
+          "confidence": 96,
+          "next_action": "No client action needed."
+        },
+        {
+          "id": "company_good_standing",
+          "label": "Company status and filings",
+          "question": "Is the company active and are filing/confirmation signals acceptable?",
+          "regulation": "Risk-based CDD record under MLR 2017 Reg. 28",
+          "weight": 8,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "The company is active and has recent accounts and confirmation-statement signals in Companies House evidence.",
+          "evidence_ids": [
+            "ev_ab218717"
+          ],
+          "confidence": 88,
+          "next_action": "Monitor future filing changes."
+        },
+        {
+          "id": "regulatory_authorisation",
+          "label": "Regulatory authorisation",
+          "question": "Is the financial-services customer authorised or registered for the stated activity?",
+          "regulation": "MLR 2017 Reg. 28 and enhanced checks for regulated financial-services customers",
+          "weight": 14,
+          "required_evidence": [
+            "regulatory_register"
+          ],
+          "status": "satisfied",
+          "reason": "FCA/Register evidence and Barclays public disclosure identify Barclays Bank UK PLC as a regulated bank with FRN 759676.",
+          "evidence_ids": [
+            "ev_3e2ebc2e"
+          ],
+          "confidence": 86,
+          "next_action": "Human can open FCA source to verify permissions before approval."
+        },
+        {
+          "id": "ownership_control",
+          "label": "Ownership and control",
+          "question": "Can ownership/control be traced and explained, including PSC or parent-company control?",
+          "regulation": "MLR 2017 Reg. 28 beneficial owner identification; PSC regime",
+          "weight": 14,
+          "required_evidence": [
+            "psc_register"
+          ],
+          "status": "satisfied",
+          "reason": "PSC evidence identifies Barclays PLC as the active controlling entity with 75% or more shares/voting rights and director appointment rights.",
+          "evidence_ids": [
+            "ev_f2a6ebff"
+          ],
+          "confidence": 89,
+          "next_action": "For production, continue tracing group control to listed-company governance records."
+        },
+        {
+          "id": "directors_officers",
+          "label": "Directors and senior officers",
+          "question": "Are current directors/officers identified for screening and accountability review?",
+          "regulation": "JMLSG corporate customer guidance; risk-based CDD",
+          "weight": 8,
+          "required_evidence": [
+            "officers_register"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House officers page identifies current officers for screening and accountability review.",
+          "evidence_ids": [
+            "ev_7970833c"
+          ],
+          "confidence": 82,
+          "next_action": "Screen full officer list in production connector."
+        },
+        {
+          "id": "product_use_case",
+          "label": "Product use case",
+          "question": "Is the requested GoCardless use specific, plausible and consistent with the business?",
+          "regulation": "MLR 2017 Reg. 28 nature and purpose of relationship",
+          "weight": 12,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client described a specific Direct Debit use case: scheduled SME loan repayments, consistent with bank SIC/regulatory evidence.",
+          "evidence_ids": [
+            "ev_8a0ce64a",
+            "ev_ab218717"
+          ],
+          "confidence": 86,
+          "next_action": "Review restricted activity policy before approval."
+        },
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "question": "Does the requested service fall inside GoCardless policy or require enterprise approval?",
+          "regulation": "GoCardless restricted activities policy; internal acceptance policy",
+          "weight": 14,
+          "required_evidence": [
+            "gocardless_restrictions",
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Loan repayment collection for a regulated bank is plausible, but financial-services activity requires enterprise policy approval under GoCardless restrictions.",
+          "evidence_ids": [
+            "ev_79df9ae2",
+            "ev_8a0ce64a"
+          ],
+          "confidence": 74,
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "transaction_profile",
+          "label": "Expected transaction profile",
+          "question": "Are volumes, values, geographies and customer types understood enough to monitor activity?",
+          "regulation": "MLR 2017 Reg. 28 ongoing monitoring and purpose of relationship",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client provided expected monthly value and customer geography for monitoring setup.",
+          "evidence_ids": [
+            "ev_8a0ce64a"
+          ],
+          "confidence": 78,
+          "next_action": "Set monitoring thresholds from declared profile."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "question": "Has the customer provided proof/control details for the payout account?",
+          "regulation": "GoCardless merchant verification and settlement controls",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Client provided nominated account details, but proof/control verification still needs review.",
+          "evidence_ids": [
+            "ev_8a0ce64a",
+            "ev_09643722"
+          ],
+          "confidence": 65,
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "sanctions_screening",
+          "label": "Sanctions screening",
+          "question": "Have the entity and key connected parties been screened for sanctions exposure?",
+          "regulation": "UK financial sanctions obligations; MLR 2017 screening controls",
+          "weight": 18,
+          "required_evidence": [
+            "screening"
+          ],
+          "hard_stop": true,
+          "status": "satisfied",
+          "reason": "Demo sanctions connector found no sanctions match for entity and sampled current officers.",
+          "evidence_ids": [
+            "ev_0c466735"
+          ],
+          "confidence": 79,
+          "next_action": "Production should run full entity, group and officer screening before decision."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "question": "Have relevant individuals been screened for PEP/RCA exposure?",
+          "regulation": "MLR 2017 Reg. 35 politically exposed persons",
+          "weight": 12,
+          "required_evidence": [
+            "screening"
+          ],
+          "status": "pending_human_review",
+          "reason": "PEP screening is not a simple pass/fail for a major bank board. No sanctions hard stop, but senior-person review should be documented.",
+          "evidence_ids": [
+            "ev_0c466735"
+          ],
+          "confidence": 62,
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "question": "Has credible adverse media been checked and triaged?",
+          "regulation": "Risk-based AML CDD and EDD assessment",
+          "weight": 12,
+          "required_evidence": [
+            "adverse_media"
+          ],
+          "status": "pending_human_review",
+          "reason": "Major regulated banks can have conduct/regulatory history. The agent flags adverse media for human triage rather than treating it as a rejection.",
+          "evidence_ids": [
+            "ev_cb27f69a"
+          ],
+          "confidence": 61,
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "client_consent",
+          "label": "Client notice and consent",
+          "question": "Has the applicant accepted automated checks and confidentiality/data-use wording?",
+          "regulation": "UK GDPR transparency and lawful processing notice",
+          "weight": 6,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client accepted automated checks, confidentiality and contact-for-more-information wording in the portal.",
+          "evidence_ids": [
+            "ev_8a0ce64a"
+          ],
+          "confidence": 96,
+          "next_action": "No action."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "question": "Has an analyst or senior approver made the final decision?",
+          "regulation": "Risk-based governance; no autonomous rejection or final approval for high-risk cases",
+          "weight": 20,
+          "required_evidence": [],
+          "human_only": true,
+          "status": "pending_human_review",
+          "reason": "This high-value regulated financial-services customer cannot be finally approved by the agent.",
+          "evidence_ids": [],
+          "confidence": 100,
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev_80476d76",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_ffcf7778",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_316921e9",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_137618f7",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_3d9065a6",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_fda737d8",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_a83295bc",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_8a416773",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_15cc2994",
+          "created_at": "2026-07-02T19:36:53+00:00",
+          "content_hash": "136e22296459c8b5ada39875f5466bb7f713c4fa29fcfefaa07801942c5b3286",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T19:36:53+00:00",
+            "source": "client_portal"
+          }
+        },
+        {
+          "id": "ev_e1613e6e",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_5d9c111f",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_276793e4",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_4887fa3c",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_743b6af6",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_c66aab42",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_a9623082",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_627cad46",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_3fdc8fbe",
+          "created_at": "2026-07-02T20:17:48+00:00",
+          "content_hash": "ca2be1d4963b2df40673ba6a6050496328004ad144c8b4deaec45816e9c3168e",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T20:17:48+00:00",
+            "source": "client_portal"
+          }
+        },
+        {
+          "id": "ev_ab218717",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_7970833c",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_f2a6ebff",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_3e2ebc2e",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_79df9ae2",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_09643722",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_0c466735",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_cb27f69a",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_8a0ce64a",
+          "created_at": "2026-07-02T20:18:10+00:00",
+          "content_hash": "44f85436ba6f04a31887cacf23a1c8fd6cc6ca4d32ce78f6778a65aa15745d20",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T20:18:10+00:00",
+            "source": "client_portal"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "id": "evt_902f0b6d",
+          "at": "2026-07-02T19:35:02+00:00",
+          "actor": "agent",
+          "event": "email_sent",
+          "detail": "Simulated email sent to barclays.enterprise-onboarding@example.com: KYB intake request for Barclays Bank UK PLC"
+        },
+        {
+          "id": "evt_59a2f7e5",
+          "at": "2026-07-02T19:36:53+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_8d20f4ac",
+          "at": "2026-07-02T19:36:53+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_b2f3a4e1",
+          "at": "2026-07-02T19:36:53+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        },
+        {
+          "id": "evt_bae1e766",
+          "at": "2026-07-02T20:17:48+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_a9a117ce",
+          "at": "2026-07-02T20:17:48+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_aa223c35",
+          "at": "2026-07-02T20:17:48+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        },
+        {
+          "id": "evt_939929fe",
+          "at": "2026-07-02T20:18:10+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_d62c65f4",
+          "at": "2026-07-02T20:18:10+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_5a1dbaad",
+          "at": "2026-07-02T20:18:10+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        }
+      ],
+      "agent_runs": [
+        {
+          "id": "run_66921fdc",
+          "at": "2026-07-02T20:18:10+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        },
+        {
+          "id": "run_2f7cc015",
+          "at": "2026-07-02T20:17:48+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        },
+        {
+          "id": "run_1d5d4d05",
+          "at": "2026-07-02T19:36:53+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        }
+      ],
+      "risk": {
+        "score": 29,
+        "band": "Medium",
+        "pending_items": 0,
+        "review_items": 5,
+        "blockers": []
+      },
+      "recommendation": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "missing_items": [
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "status": "pending_human_review",
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "status": "pending_human_review",
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "status": "pending_human_review",
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "status": "pending_human_review",
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "status": "pending_human_review",
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "human_decision": null
+    },
+    "case_73187420": {
+      "id": "case_73187420",
+      "company_name": "Barclays Bank UK PLC",
+      "company_number": "09740322",
+      "service_requested": "GoCardless Direct Debit collection",
+      "use_case": "Scheduled SME loan repayment collection",
+      "analyst_email": "enterprise-kyb@gocardless.example",
+      "status": "needs_human_review",
+      "portal_token": "ks7NMATlHGmKxirFxkFqtQR2",
+      "created_at": "2026-07-02T20:27:38+00:00",
+      "updated_at": "2026-07-02T20:29:00+00:00",
+      "client_submission": {
+        "contact_name": "Amelia Roberts",
+        "contact_email": "amelia.roberts@barclays.example",
+        "contact_role": "Director, Digital Lending Operations",
+        "company_name": "Barclays Bank UK PLC",
+        "company_number": "09740322",
+        "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+        "monthly_volume": "45,000 collections",
+        "monthly_value": "GBP 68,000,000",
+        "average_transaction": "GBP 1,500",
+        "customer_countries": "United Kingdom only",
+        "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+        "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+        "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+        "consent": true,
+        "submitted_at": "2026-07-02T20:28:11+00:00",
+        "source": "client_portal"
+      },
+      "checklist": [
+        {
+          "id": "entity_identity",
+          "label": "Legal entity identity",
+          "question": "Can the applicant's legal name, company number, address, type and status be verified?",
+          "regulation": "MLR 2017 Reg. 28 customer due diligence; JMLSG corporate customer identification",
+          "weight": 12,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House confirms the legal entity, company number, active status, registered office and banking SIC code.",
+          "evidence_ids": [
+            "ev_68287f4f"
+          ],
+          "confidence": 96,
+          "next_action": "No client action needed."
+        },
+        {
+          "id": "company_good_standing",
+          "label": "Company status and filings",
+          "question": "Is the company active and are filing/confirmation signals acceptable?",
+          "regulation": "Risk-based CDD record under MLR 2017 Reg. 28",
+          "weight": 8,
+          "required_evidence": [
+            "companies_house_profile"
+          ],
+          "status": "satisfied",
+          "reason": "The company is active and has recent accounts and confirmation-statement signals in Companies House evidence.",
+          "evidence_ids": [
+            "ev_68287f4f"
+          ],
+          "confidence": 88,
+          "next_action": "Monitor future filing changes."
+        },
+        {
+          "id": "regulatory_authorisation",
+          "label": "Regulatory authorisation",
+          "question": "Is the financial-services customer authorised or registered for the stated activity?",
+          "regulation": "MLR 2017 Reg. 28 and enhanced checks for regulated financial-services customers",
+          "weight": 14,
+          "required_evidence": [
+            "regulatory_register"
+          ],
+          "status": "satisfied",
+          "reason": "FCA/Register evidence and Barclays public disclosure identify Barclays Bank UK PLC as a regulated bank with FRN 759676.",
+          "evidence_ids": [
+            "ev_25fb9e84"
+          ],
+          "confidence": 86,
+          "next_action": "Human can open FCA source to verify permissions before approval."
+        },
+        {
+          "id": "ownership_control",
+          "label": "Ownership and control",
+          "question": "Can ownership/control be traced and explained, including PSC or parent-company control?",
+          "regulation": "MLR 2017 Reg. 28 beneficial owner identification; PSC regime",
+          "weight": 14,
+          "required_evidence": [
+            "psc_register"
+          ],
+          "status": "satisfied",
+          "reason": "PSC evidence identifies Barclays PLC as the active controlling entity with 75% or more shares/voting rights and director appointment rights.",
+          "evidence_ids": [
+            "ev_90a2e4c1"
+          ],
+          "confidence": 89,
+          "next_action": "For production, continue tracing group control to listed-company governance records."
+        },
+        {
+          "id": "directors_officers",
+          "label": "Directors and senior officers",
+          "question": "Are current directors/officers identified for screening and accountability review?",
+          "regulation": "JMLSG corporate customer guidance; risk-based CDD",
+          "weight": 8,
+          "required_evidence": [
+            "officers_register"
+          ],
+          "status": "satisfied",
+          "reason": "Companies House officers page identifies current officers for screening and accountability review.",
+          "evidence_ids": [
+            "ev_6ae0e33c"
+          ],
+          "confidence": 82,
+          "next_action": "Screen full officer list in production connector."
+        },
+        {
+          "id": "product_use_case",
+          "label": "Product use case",
+          "question": "Is the requested GoCardless use specific, plausible and consistent with the business?",
+          "regulation": "MLR 2017 Reg. 28 nature and purpose of relationship",
+          "weight": 12,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client described a specific Direct Debit use case: scheduled SME loan repayments, consistent with bank SIC/regulatory evidence.",
+          "evidence_ids": [
+            "ev_1b0e37e0",
+            "ev_68287f4f"
+          ],
+          "confidence": 86,
+          "next_action": "Review restricted activity policy before approval."
+        },
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "question": "Does the requested service fall inside GoCardless policy or require enterprise approval?",
+          "regulation": "GoCardless restricted activities policy; internal acceptance policy",
+          "weight": 14,
+          "required_evidence": [
+            "gocardless_restrictions",
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Loan repayment collection for a regulated bank is plausible, but financial-services activity requires enterprise policy approval under GoCardless restrictions.",
+          "evidence_ids": [
+            "ev_9f0642e9",
+            "ev_1b0e37e0"
+          ],
+          "confidence": 74,
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "transaction_profile",
+          "label": "Expected transaction profile",
+          "question": "Are volumes, values, geographies and customer types understood enough to monitor activity?",
+          "regulation": "MLR 2017 Reg. 28 ongoing monitoring and purpose of relationship",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client provided expected monthly value and customer geography for monitoring setup.",
+          "evidence_ids": [
+            "ev_1b0e37e0"
+          ],
+          "confidence": 78,
+          "next_action": "Set monitoring thresholds from declared profile."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "question": "Has the customer provided proof/control details for the payout account?",
+          "regulation": "GoCardless merchant verification and settlement controls",
+          "weight": 10,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "pending_human_review",
+          "reason": "Client provided nominated account details, but proof/control verification still needs review.",
+          "evidence_ids": [
+            "ev_1b0e37e0",
+            "ev_6b01b1bf"
+          ],
+          "confidence": 65,
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "sanctions_screening",
+          "label": "Sanctions screening",
+          "question": "Have the entity and key connected parties been screened for sanctions exposure?",
+          "regulation": "UK financial sanctions obligations; MLR 2017 screening controls",
+          "weight": 18,
+          "required_evidence": [
+            "screening"
+          ],
+          "hard_stop": true,
+          "status": "satisfied",
+          "reason": "Demo sanctions connector found no sanctions match for entity and sampled current officers.",
+          "evidence_ids": [
+            "ev_05712195"
+          ],
+          "confidence": 79,
+          "next_action": "Production should run full entity, group and officer screening before decision."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "question": "Have relevant individuals been screened for PEP/RCA exposure?",
+          "regulation": "MLR 2017 Reg. 35 politically exposed persons",
+          "weight": 12,
+          "required_evidence": [
+            "screening"
+          ],
+          "status": "pending_human_review",
+          "reason": "PEP screening is not a simple pass/fail for a major bank board. No sanctions hard stop, but senior-person review should be documented.",
+          "evidence_ids": [
+            "ev_05712195"
+          ],
+          "confidence": 62,
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "question": "Has credible adverse media been checked and triaged?",
+          "regulation": "Risk-based AML CDD and EDD assessment",
+          "weight": 12,
+          "required_evidence": [
+            "adverse_media"
+          ],
+          "status": "pending_human_review",
+          "reason": "Major regulated banks can have conduct/regulatory history. The agent flags adverse media for human triage rather than treating it as a rejection.",
+          "evidence_ids": [
+            "ev_ea38c54c"
+          ],
+          "confidence": 61,
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "client_consent",
+          "label": "Client notice and consent",
+          "question": "Has the applicant accepted automated checks and confidentiality/data-use wording?",
+          "regulation": "UK GDPR transparency and lawful processing notice",
+          "weight": 6,
+          "required_evidence": [
+            "client_submission"
+          ],
+          "status": "satisfied",
+          "reason": "Client accepted automated checks, confidentiality and contact-for-more-information wording in the portal.",
+          "evidence_ids": [
+            "ev_1b0e37e0"
+          ],
+          "confidence": 96,
+          "next_action": "No action."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "question": "Has an analyst or senior approver made the final decision?",
+          "regulation": "Risk-based governance; no autonomous rejection or final approval for high-risk cases",
+          "weight": 20,
+          "required_evidence": [],
+          "human_only": true,
+          "status": "pending_human_review",
+          "reason": "This high-value regulated financial-services customer cannot be finally approved by the agent.",
+          "evidence_ids": [],
+          "confidence": 100,
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev_9a75a509",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_4cfd01ae",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_721f76fa",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_51351e99",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_17c12850",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_5f0b5c86",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_c4531a64",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_72e117e0",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_3fc2d226",
+          "created_at": "2026-07-02T20:28:11+00:00",
+          "content_hash": "77b5a366534cd7b17c8b1c38f318888fd5a190c421cabec04009f0f771e87125",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T20:28:11+00:00",
+            "source": "client_portal"
+          }
+        },
+        {
+          "id": "ev_68287f4f",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "fdc8a12891052c59dff9fa4e2a4d6c1b9397da1414e9dc2c5a9224003ab24d2a",
+          "source_type": "companies_house_profile",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC company profile",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322",
+          "summary": "Companies House records BARCLAYS BANK UK PLC, company number 09740322, registered office 1 Churchill Place, London, E14 5HP, company status Active, company type Public limited Company, incorporated on 19 August 2015, SIC 64191 Banks.",
+          "facts": {
+            "company_name": "BARCLAYS BANK UK PLC",
+            "company_number": "09740322",
+            "status": "Active",
+            "company_type": "Public limited Company",
+            "registered_office": "1 Churchill Place, London, England, E14 5HP",
+            "incorporated_on": "19 August 2015",
+            "sic": "64191 - Banks"
+          }
+        },
+        {
+          "id": "ev_6ae0e33c",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "e15e4faac5da035531ee7560533489851d15b43f0d6f41ecde6081d672545983",
+          "source_type": "officers_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC current officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/officers",
+          "summary": "Companies House lists current officers for BARCLAYS BANK UK PLC, including active directors and a secretary at 1 Churchill Place.",
+          "facts": {
+            "active_officers_count": "35 officers / 24 resignations",
+            "sample_current_directors": [
+              "Vanessa Bailey",
+              "Tracy Joan Corrigan",
+              "Michael Keith Jary",
+              "Vim Maru"
+            ]
+          }
+        },
+        {
+          "id": "ev_90a2e4c1",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "df701b5ceecc9a197747e2445db10987a2e78858f309ce8117261ac96eac5e35",
+          "source_type": "psc_register",
+          "source_name": "Companies House",
+          "title": "BARCLAYS BANK UK PLC persons with significant control",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/09740322/persons-with-significant-control",
+          "summary": "Companies House PSC page lists Barclays PLC as an active person with significant control, notified 1 April 2018, with ownership of shares 75% or more, voting rights 75% or more, and right to appoint or remove directors.",
+          "facts": {
+            "active_psc": "Barclays PLC",
+            "registration_number": "48839",
+            "control": [
+              "Ownership of shares 75% or more",
+              "Ownership of voting rights 75% or more",
+              "Right to appoint or remove directors"
+            ]
+          }
+        },
+        {
+          "id": "ev_25fb9e84",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "dbd384919696178ec114fa7f225979de0b37de4cdde7f7f132cbc302ffc25b36",
+          "source_type": "regulatory_register",
+          "source_name": "FCA Register / Barclays public disclosure",
+          "title": "Barclays Bank UK PLC regulatory registration",
+          "url": "https://register.fca.org.uk/s/firm?id=001b000003WgItdAAF",
+          "summary": "Barclays Bank UK PLC is listed on the FCA Register; Barclays public information states Financial Services Register number 759676 and registered office 1 Churchill Place, London E14 5HP.",
+          "facts": {
+            "frn": "759676",
+            "regulatory_status": "Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority."
+          }
+        },
+        {
+          "id": "ev_9f0642e9",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "d7131cf3850269bec580e94cc52ecf4099fe0f89b49f714f0e7e4da0ddb3b98d",
+          "source_type": "gocardless_restrictions",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless restricted activities policy",
+          "url": "https://gocardless.com/legal/restrictions/",
+          "summary": "GoCardless restricts or conditions certain financial-services and higher-risk activities; enterprise compliance should review regulated financial-services use cases rather than auto-approving.",
+          "facts": {
+            "policy_relevance": "Regulated lending repayment collection requires human enterprise acceptance review.",
+            "tipping_off_note": "Client outreach must stay neutral and must not reveal suspicion-related findings."
+          }
+        },
+        {
+          "id": "ev_6b01b1bf",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "f60325095bf05a25b660034da54d65e6173353e72a56c993ae82a0e85b55d089",
+          "source_type": "gocardless_terms",
+          "source_name": "GoCardless legal",
+          "title": "GoCardless merchant verification terms",
+          "url": "https://gocardless.com/legal/general-terms-self-serve-all/",
+          "summary": "GoCardless merchant terms include verification obligations and nominated account controls before services are used.",
+          "facts": {
+            "verification": "Merchant may need to provide business, beneficial-owner and nominated-account information."
+          }
+        },
+        {
+          "id": "ev_05712195",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "29764f3024c20d9155408a2dd5345eca55adb8d694874c73db025101cb7749c3",
+          "source_type": "screening",
+          "source_name": "Demo screening connector",
+          "title": "Sanctions and PEP screening batch",
+          "url": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+          "summary": "Demo connector produced no sanctions match for the entity name and sampled current officers. PEP screening remains human-review because senior bank directors can have public-sector or regulated-sector prominence requiring case-by-case review.",
+          "facts": {
+            "entity_sanctions_match": false,
+            "sampled_people_sanctions_match": false,
+            "pep_review_required": true
+          }
+        },
+        {
+          "id": "ev_ea38c54c",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "bac9780c89c3232b5bf767e8c2f336cbf95bdc59bf572db8569c87a1daad17bb",
+          "source_type": "adverse_media",
+          "source_name": "Open web adverse media triage",
+          "title": "Adverse media triage",
+          "url": "https://www.fca.org.uk/news/search-results?n_search_term=Barclays%20Bank%20UK%20PLC",
+          "summary": "Large regulated banks usually have public regulatory and conduct history. The agent flags adverse-media/regulatory-history review for a human, not automatic rejection.",
+          "facts": {
+            "adverse_media_review_required": true,
+            "reason": "Major bank, regulated customer, lending repayment use case."
+          }
+        },
+        {
+          "id": "ev_1b0e37e0",
+          "created_at": "2026-07-02T20:29:00+00:00",
+          "content_hash": "77b5a366534cd7b17c8b1c38f318888fd5a190c421cabec04009f0f771e87125",
+          "source_type": "client_submission",
+          "source_name": "Client portal",
+          "title": "Client-submitted KYB intake",
+          "url": "",
+          "summary": "Client contact Amelia Roberts submitted use case Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers., expected monthly value GBP 68,000,000, and borrower/customer countries United Kingdom only.",
+          "facts": {
+            "contact_name": "Amelia Roberts",
+            "contact_email": "amelia.roberts@barclays.example",
+            "contact_role": "Director, Digital Lending Operations",
+            "company_name": "Barclays Bank UK PLC",
+            "company_number": "09740322",
+            "use_case": "Scheduled SME loan repayment collection by Direct Debit for Barclays Bank UK PLC's digital business lending customers.",
+            "monthly_volume": "45,000 collections",
+            "monthly_value": "GBP 68,000,000",
+            "average_transaction": "GBP 1,500",
+            "customer_countries": "United Kingdom only",
+            "nominated_account": "Barclays Bank UK PLC operating account ending 2042, proof available on request",
+            "regulatory_confirmation": "Barclays Bank UK PLC is PRA authorised and FCA/PRA regulated. FRN 759676.",
+            "supporting_notes": "The Direct Debit collections are for Barclays-originated SME loans only. Barclays is not collecting on behalf of undisclosed third-party lenders.",
+            "consent": true,
+            "submitted_at": "2026-07-02T20:28:11+00:00",
+            "source": "client_portal"
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "id": "evt_a52aa388",
+          "at": "2026-07-02T20:27:38+00:00",
+          "actor": "agent",
+          "event": "email_sent",
+          "detail": "Simulated email sent to barclays.enterprise-onboarding@example.com: KYB intake request for Barclays Bank UK PLC"
+        },
+        {
+          "id": "evt_763dfbab",
+          "at": "2026-07-02T20:28:11+00:00",
+          "actor": "client",
+          "event": "client_submission",
+          "detail": "Client submitted intake data through the portal."
+        },
+        {
+          "id": "evt_d1c6950b",
+          "at": "2026-07-02T20:28:11+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by client_submission."
+        },
+        {
+          "id": "evt_24ac4225",
+          "at": "2026-07-02T20:28:11+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        },
+        {
+          "id": "evt_f69ef710",
+          "at": "2026-07-02T20:29:00+00:00",
+          "actor": "agent",
+          "event": "agent_triggered",
+          "detail": "Agent triggered by manual_compliance_ui."
+        },
+        {
+          "id": "evt_e8f4d31f",
+          "at": "2026-07-02T20:29:00+00:00",
+          "actor": "agent",
+          "event": "checklist_updated",
+          "detail": "Checklist updated with 9 new evidence records. Risk band: Medium."
+        }
+      ],
+      "agent_runs": [
+        {
+          "id": "run_f8a3fb69",
+          "at": "2026-07-02T20:29:00+00:00",
+          "trigger": "manual_compliance_ui",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        },
+        {
+          "id": "run_32a38ae2",
+          "at": "2026-07-02T20:28:11+00:00",
+          "trigger": "client_submission",
+          "model": "gpt-4.1-mini",
+          "openai_used": false,
+          "summary": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+          "memo": "Internal KYB memo for Barclays Bank UK PLC: entity identity, company status, regulatory registration, ownership/control and officer evidence have been collected. Risk band is Medium with score 29/100. Recommendation: Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment. Human-review items: Restricted activity review, Nominated settlement account, PEP screening, Adverse media, Human compliance approval. Client-pending items: none. The agent has not made a final onboarding decision.",
+          "follow_up_sent": false
+        }
+      ],
+      "risk": {
+        "score": 29,
+        "band": "Medium",
+        "pending_items": 0,
+        "review_items": 5,
+        "blockers": []
+      },
+      "recommendation": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "missing_items": [
+        {
+          "id": "restricted_activity",
+          "label": "Restricted activity review",
+          "status": "pending_human_review",
+          "next_action": "Route to enterprise compliance approver."
+        },
+        {
+          "id": "nominated_account",
+          "label": "Nominated settlement account",
+          "status": "pending_human_review",
+          "next_action": "Verify account ownership through approved bank-account control process."
+        },
+        {
+          "id": "pep_screening",
+          "label": "PEP screening",
+          "status": "pending_human_review",
+          "next_action": "Human analyst should review PEP/RCA hits and senior-management approval requirements."
+        },
+        {
+          "id": "adverse_media",
+          "label": "Adverse media",
+          "status": "pending_human_review",
+          "next_action": "Analyst should review materiality and relevance to this payment-collection use case."
+        },
+        {
+          "id": "human_approval",
+          "label": "Human compliance approval",
+          "status": "pending_human_review",
+          "next_action": "Senior compliance approval required."
+        }
+      ],
+      "human_decision": null
+    }
+  },
+  "inbox": [
+    {
+      "id": "msg_3e47a9be",
+      "case_id": "case_73187420",
+      "to": "barclays.enterprise-onboarding@example.com",
+      "subject": "KYB intake request for Barclays Bank UK PLC",
+      "body": "Hello,\n\nGoCardless Compliance has opened an enterprise KYB review for Barclays Bank UK PLC.\n\nPlease submit preliminary onboarding details for the requested service:\nGoCardless Direct Debit collection - Scheduled SME loan repayment collection.\n\nPortal: http://127.0.0.1:8081/portal/ks7NMATlHGmKxirFxkFqtQR2\n\nYou authorise automated background checks to speed up the review. Data is handled confidentially and you may be contacted for further information. This is a simulated inbox email for the demo.",
+      "portal_link": "http://127.0.0.1:8081/portal/ks7NMATlHGmKxirFxkFqtQR2",
+      "type": "client_request",
+      "status": "sent_simulated",
+      "created_at": "2026-07-02T20:27:38+00:00"
+    },
+    {
+      "id": "msg_4e5bc9a8",
+      "case_id": "case_1a9c3fa9",
+      "to": "barclays.enterprise-onboarding@example.com",
+      "subject": "KYB intake request for Barclays Bank UK PLC",
+      "body": "Hello,\n\nGoCardless Compliance has opened an enterprise KYB review for Barclays Bank UK PLC.\n\nPlease submit preliminary onboarding details for the requested service:\nGoCardless Direct Debit collection - Scheduled SME loan repayment collection.\n\nPortal: http://127.0.0.1:8081/portal/hqXgYqpJMr3EpQlBp7eBcNqW\n\nYou authorise automated background checks to speed up the review. Data is handled confidentially and you may be contacted for further information. This is a simulated inbox email for the demo.",
+      "portal_link": "http://127.0.0.1:8081/portal/hqXgYqpJMr3EpQlBp7eBcNqW",
+      "type": "client_request",
+      "status": "sent_simulated",
+      "created_at": "2026-07-02T19:35:02+00:00"
+    },
+    {
+      "id": "msg_27b7599f",
+      "case_id": "case_3314e099",
+      "to": "barclays.enterprise-onboarding@example.com",
+      "subject": "KYB intake request for Barclays Bank UK PLC",
+      "body": "Hello,\n\nGoCardless Compliance has opened an enterprise KYB review for Barclays Bank UK PLC.\n\nPlease submit preliminary onboarding details for the requested service:\nGoCardless Direct Debit collection - Scheduled SME loan repayment collection.\n\nPortal: http://127.0.0.1:8081/portal/KKGFEgxR4mrTdG5UozEGfc6T\n\nYou authorise automated background checks to speed up the review. Data is handled confidentially and you may be contacted for further information. This is a simulated inbox email for the demo.",
+      "portal_link": "http://127.0.0.1:8081/portal/KKGFEgxR4mrTdG5UozEGfc6T",
+      "type": "client_request",
+      "status": "sent_simulated",
+      "created_at": "2026-07-02T19:07:16+00:00"
+    },
+    {
+      "id": "msg_207a7fea",
+      "case_id": "case_e5a94e89",
+      "to": "barclays.enterprise-onboarding@example.com",
+      "subject": "KYB intake request for Barclays Bank UK PLC",
+      "body": "Hello,\n\nGoCardless Compliance has opened an enterprise KYB review for Barclays Bank UK PLC.\n\nPlease submit preliminary onboarding details for the requested service:\nGoCardless Direct Debit collection - Scheduled SME loan repayment collection.\n\nPortal: http://127.0.0.1:8081/portal/UJhQo3vn7oVHojGHsbshgMAf\n\nYou authorise automated background checks to speed up the review. Data is handled confidentially and you may be contacted for further information. This is a simulated inbox email for the demo.",
+      "portal_link": "http://127.0.0.1:8081/portal/UJhQo3vn7oVHojGHsbshgMAf",
+      "type": "client_request",
+      "status": "sent_simulated",
+      "created_at": "2026-07-02T18:52:02+00:00"
+    }
+  ],
+  "audit": [
+    {
+      "id": "audit_e6cab6bf45",
+      "at": "2026-07-02T18:52:02+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "case_created",
+      "detail": "Compliance case opened.",
+      "previous_hash": "GENESIS",
+      "entry_hash": "25b0ad1af0fad742aa5c344397f34cb7ad157fd41444da189ed645212ad67d05"
+    },
+    {
+      "id": "audit_bf0cf0bff5",
+      "at": "2026-07-02T18:52:02+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "email_sent",
+      "detail": "KYB intake request for Barclays Bank UK PLC",
+      "previous_hash": "25b0ad1af0fad742aa5c344397f34cb7ad157fd41444da189ed645212ad67d05",
+      "entry_hash": "5e477eac40fec17fee9da82eabcb301798a45e72d21e8f07437ee243e926c31a"
+    },
+    {
+      "id": "audit_4327b2fdf0",
+      "at": "2026-07-02T18:52:02+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "5e477eac40fec17fee9da82eabcb301798a45e72d21e8f07437ee243e926c31a",
+      "entry_hash": "60f9b3e3fd83d1b1af8f0ad622adb503ac1555b3e0c38af8f750dad1429ee437"
+    },
+    {
+      "id": "audit_dd02c274e6",
+      "at": "2026-07-02T18:52:02+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_run_completed",
+      "detail": "Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection.",
+      "previous_hash": "60f9b3e3fd83d1b1af8f0ad622adb503ac1555b3e0c38af8f750dad1429ee437",
+      "entry_hash": "a950082ecc85411bbc4cbca61673286e22a80677bbf96d7a99d3f24e9921cd62"
+    },
+    {
+      "id": "audit_1c396d73d2",
+      "at": "2026-07-02T19:04:08+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "a950082ecc85411bbc4cbca61673286e22a80677bbf96d7a99d3f24e9921cd62",
+      "entry_hash": "883794a94207df6c6363a8bf72d4a40aece5a6d77d27a848ef17151fe1210677"
+    },
+    {
+      "id": "audit_5d0d72163f",
+      "at": "2026-07-02T19:04:08+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_run_completed",
+      "detail": "Escalate to senior compliance approval. The customer is a regulated bank using payment rails for loan repayment collection.",
+      "previous_hash": "883794a94207df6c6363a8bf72d4a40aece5a6d77d27a848ef17151fe1210677",
+      "entry_hash": "85dd9c34f0f5a69a0c305aad880fb4b3afb374ca1387718ea7c5c0b0102e5717"
+    },
+    {
+      "id": "audit_82c9e5f96c",
+      "at": "2026-07-02T19:07:16+00:00",
+      "case_id": "case_3314e099",
+      "event": "case_created",
+      "detail": "Compliance case opened.",
+      "previous_hash": "85dd9c34f0f5a69a0c305aad880fb4b3afb374ca1387718ea7c5c0b0102e5717",
+      "entry_hash": "16f05ff204bf7b36f435ca41e679249820b9288f3cb0e39c94110cf3ab61bc7e"
+    },
+    {
+      "id": "audit_7666100893",
+      "at": "2026-07-02T19:07:16+00:00",
+      "case_id": "case_3314e099",
+      "event": "email_sent",
+      "detail": "KYB intake request for Barclays Bank UK PLC",
+      "previous_hash": "16f05ff204bf7b36f435ca41e679249820b9288f3cb0e39c94110cf3ab61bc7e",
+      "entry_hash": "119d70895b9192ccee521f9c43e3158cad28fc91ed7312ccaa7886ea0374485a"
+    },
+    {
+      "id": "audit_215943a1e1",
+      "at": "2026-07-02T19:35:02+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "case_created",
+      "detail": "Compliance case opened.",
+      "previous_hash": "119d70895b9192ccee521f9c43e3158cad28fc91ed7312ccaa7886ea0374485a",
+      "entry_hash": "04b80d442254a40311c6ca06d58cfd21135d11354ab0bd510809c125eb87fc27"
+    },
+    {
+      "id": "audit_2adbe59fc5",
+      "at": "2026-07-02T19:35:02+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "email_sent",
+      "detail": "KYB intake request for Barclays Bank UK PLC",
+      "previous_hash": "04b80d442254a40311c6ca06d58cfd21135d11354ab0bd510809c125eb87fc27",
+      "entry_hash": "f0d34bdd6b4d1fda17c0e9e8b7241bd96486a26e5f1f590ae74b422abbf270a8"
+    },
+    {
+      "id": "audit_e8d005666a",
+      "at": "2026-07-02T19:36:53+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "f0d34bdd6b4d1fda17c0e9e8b7241bd96486a26e5f1f590ae74b422abbf270a8",
+      "entry_hash": "bc34178ad4109cda877175c7608781dd32048d1192f779269cd754891562c61a"
+    },
+    {
+      "id": "audit_e8a1b4760a",
+      "at": "2026-07-02T19:36:53+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "bc34178ad4109cda877175c7608781dd32048d1192f779269cd754891562c61a",
+      "entry_hash": "9b8da14c7807ff1487724ea01ffee14c2442786f35d4bb5865586f06f0f2e1c2"
+    },
+    {
+      "id": "audit_0565749a15",
+      "at": "2026-07-02T19:37:08+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by manual_compliance_ui.",
+      "previous_hash": "9b8da14c7807ff1487724ea01ffee14c2442786f35d4bb5865586f06f0f2e1c2",
+      "entry_hash": "52a62cd813262d4b771307bd03e1348ea621522a20afa43f4633f3332db942d2"
+    },
+    {
+      "id": "audit_012d2145c3",
+      "at": "2026-07-02T19:37:08+00:00",
+      "case_id": "case_e5a94e89",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "52a62cd813262d4b771307bd03e1348ea621522a20afa43f4633f3332db942d2",
+      "entry_hash": "52f1ecc2ef0fec913a105810dfb49954447a59ad152f7c944a4b5fdde1174eeb"
+    },
+    {
+      "id": "audit_ecfee31b8f",
+      "at": "2026-07-02T20:17:48+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "52f1ecc2ef0fec913a105810dfb49954447a59ad152f7c944a4b5fdde1174eeb",
+      "entry_hash": "3d2d2e1782c21227f831cb39d56ace58cdf95013dc2dcaf9fccb5cee5676bb02"
+    },
+    {
+      "id": "audit_8c29fbd60d",
+      "at": "2026-07-02T20:17:48+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "3d2d2e1782c21227f831cb39d56ace58cdf95013dc2dcaf9fccb5cee5676bb02",
+      "entry_hash": "e73aa3fa72326deae25e9c8441c95f13ddcf9d8332342ba8750b4d4692e12713"
+    },
+    {
+      "id": "audit_af7f61e8e3",
+      "at": "2026-07-02T20:18:10+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "e73aa3fa72326deae25e9c8441c95f13ddcf9d8332342ba8750b4d4692e12713",
+      "entry_hash": "403e84ff2e38ab60841384afeaf73538e1692439a6730475506dba65bb95a69b"
+    },
+    {
+      "id": "audit_1bcec3dff4",
+      "at": "2026-07-02T20:18:10+00:00",
+      "case_id": "case_1a9c3fa9",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "403e84ff2e38ab60841384afeaf73538e1692439a6730475506dba65bb95a69b",
+      "entry_hash": "713d06ef58d86ce5a9f54f477a5f7ad035c25f26e3168a8058781a1feb601ee3"
+    },
+    {
+      "id": "audit_fccb170017",
+      "at": "2026-07-02T20:27:38+00:00",
+      "case_id": "case_73187420",
+      "event": "case_created",
+      "detail": "Compliance case opened.",
+      "previous_hash": "713d06ef58d86ce5a9f54f477a5f7ad035c25f26e3168a8058781a1feb601ee3",
+      "entry_hash": "3495f45241aea3e7a0e13987641a6efd2add918f8e4a135278ef31642d007e24"
+    },
+    {
+      "id": "audit_6f97f42b3a",
+      "at": "2026-07-02T20:27:38+00:00",
+      "case_id": "case_73187420",
+      "event": "email_sent",
+      "detail": "KYB intake request for Barclays Bank UK PLC",
+      "previous_hash": "3495f45241aea3e7a0e13987641a6efd2add918f8e4a135278ef31642d007e24",
+      "entry_hash": "5565d75a0273ed7f280739bfb6ba7d3920c2dbedae8f282614c0cef9f4beb296"
+    },
+    {
+      "id": "audit_da0e45a667",
+      "at": "2026-07-02T20:28:11+00:00",
+      "case_id": "case_73187420",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by client_submission.",
+      "previous_hash": "5565d75a0273ed7f280739bfb6ba7d3920c2dbedae8f282614c0cef9f4beb296",
+      "entry_hash": "6794d6c26ece887e414f498db067561c559a725ae3b14adcc4f3d4f4f4728f54"
+    },
+    {
+      "id": "audit_71a12cc405",
+      "at": "2026-07-02T20:28:11+00:00",
+      "case_id": "case_73187420",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "6794d6c26ece887e414f498db067561c559a725ae3b14adcc4f3d4f4f4728f54",
+      "entry_hash": "4f825befb92b44fd15ae329f83f8fae2246735efbb2319ef317edf13c12c54a8"
+    },
+    {
+      "id": "audit_5b0e6284b0",
+      "at": "2026-07-02T20:29:00+00:00",
+      "case_id": "case_73187420",
+      "event": "agent_triggered",
+      "detail": "Agent triggered by manual_compliance_ui.",
+      "previous_hash": "4f825befb92b44fd15ae329f83f8fae2246735efbb2319ef317edf13c12c54a8",
+      "entry_hash": "cda914a718bf8915d64f8001881c2437bdcf5253e91304ef131060df48922f6e"
+    },
+    {
+      "id": "audit_fd6e815d49",
+      "at": "2026-07-02T20:29:00+00:00",
+      "case_id": "case_73187420",
+      "event": "agent_run_completed",
+      "detail": "Proceed to human compliance review with documented PEP, adverse-media and restricted-activity assessment.",
+      "previous_hash": "cda914a718bf8915d64f8001881c2437bdcf5253e91304ef131060df48922f6e",
+      "entry_hash": "01f25a29a1adfd4a7d2edf4f398edfe894917efef0f2b6a66082776f9c9cd80e"
+    }
+  ]
+}
