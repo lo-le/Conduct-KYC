@@ -1,12 +1,12 @@
 :root {
-  --ink: #12161d;
-  --muted: #647084;
-  --line: #d9dee7;
-  --paper: #f5f7fb;
-  --panel: #ffffff;
-  --panel-alt: #eef3f8;
-  --accent: #1357d8;
-  --accent-dark: #0b3b96;
+  --ink: #071a3f;
+  --muted: #4d6388;
+  --line: #b8cdf5;
+  --paper: #eaf2ff;
+  --panel: #f8fbff;
+  --panel-alt: #dceaff;
+  --accent: #0b5cff;
+  --accent-dark: #073b9a;
   --green: #16845b;
   --green-bg: #e5f6ef;
   --amber: #9b6400;
@@ -45,16 +45,20 @@ a {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 280px minmax(0, 1fr) 340px;
   gap: 16px;
   min-height: 100vh;
   padding: 16px;
-  padding-right: 132px;
 }
 
 .sidebar,
-.workspace {
+.workspace,
+.right-rail {
   min-width: 0;
+}
+
+.right-rail {
+  padding-top: 112px;
 }
 
 .anime-analyst {
@@ -92,7 +96,7 @@ a {
   width: 42px;
   height: 42px;
   border-radius: 8px;
-  background: var(--ink);
+  background: var(--accent);
   color: white;
   font-weight: 800;
 }
@@ -124,7 +128,7 @@ p {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(31, 42, 68, 0.06);
+  box-shadow: 0 12px 28px rgba(11, 92, 255, 0.08);
 }
 
 .compact {
@@ -226,7 +230,7 @@ textarea {
   display: grid;
   gap: 6px;
   text-align: left;
-  background: #f9fbfd;
+  background: #f7fbff;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 11px;
@@ -234,7 +238,7 @@ textarea {
 
 .case-row.active {
   border-color: var(--accent);
-  background: #eff5ff;
+  background: #dfeeff;
 }
 
 .case-row-title {
@@ -256,6 +260,7 @@ textarea {
 
 .topbar {
   min-height: 74px;
+  background: linear-gradient(90deg, #f8fbff, #e2eeff);
 }
 
 .topbar h2 {
@@ -284,6 +289,30 @@ textarea {
   grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
   gap: 16px;
   align-items: stretch;
+}
+
+.empty-workspace {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 36px;
+  background:
+    linear-gradient(135deg, rgba(248, 251, 255, 0.96), rgba(219, 234, 255, 0.94)),
+    radial-gradient(circle at 80% 20%, rgba(11, 92, 255, 0.14), transparent 34%);
+}
+
+.empty-workspace h3 {
+  max-width: 720px;
+  font-size: 30px;
+  line-height: 1.16;
+}
+
+.empty-workspace p {
+  max-width: 760px;
+  color: var(--muted);
+  line-height: 1.55;
 }
 
 .hero-copy {
@@ -393,23 +422,32 @@ textarea {
   align-items: start;
 }
 
+.single-grid {
+  display: grid;
+  gap: 16px;
+}
+
 .lower {
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.7fr);
 }
 
 .checklist-panel,
 .main-grid > .panel,
+.single-grid > .panel,
+.recommendation-panel,
 .inbox-panel {
   padding: 16px;
 }
 
 .check-item {
   display: grid;
-  gap: 9px;
-  padding: 13px;
-  border: 1px solid var(--line);
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid rgba(153, 190, 255, 0.42);
   border-radius: 8px;
-  background: #fbfcfe;
+  background: #082a63;
+  color: white;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .check-main {
@@ -421,12 +459,13 @@ textarea {
 
 .check-main h3 {
   font-size: 15px;
+  color: white;
 }
 
 .check-main p,
 .reason,
 .next-action {
-  color: #475467;
+  color: #d7e6ff;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -435,8 +474,43 @@ textarea {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  color: var(--muted);
+  color: #b9d4ff;
   font-size: 12px;
+}
+
+.score-table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(185, 212, 255, 0.35);
+  border-radius: 8px;
+  background: #061f4d;
+}
+
+.score-table div {
+  min-width: 0;
+  padding: 10px;
+  border-right: 1px solid rgba(185, 212, 255, 0.24);
+}
+
+.score-table div:last-child {
+  border-right: 0;
+}
+
+.score-table span {
+  display: block;
+  color: #9fbff6;
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.score-table strong {
+  display: block;
+  margin-top: 4px;
+  color: white;
+  font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .evidence-tags {
@@ -448,8 +522,10 @@ textarea {
 .ev-tag {
   border-radius: 999px;
   padding: 4px 8px;
-  color: var(--accent-dark);
-  background: #e8eefb;
+  color: #062257;
+  background: #cfe1ff;
+  font-size: 12px;
+  font-weight: 750;
 }
 
 .status-chip {
@@ -493,10 +569,15 @@ textarea {
 .recommendation {
   padding: 14px;
   border-radius: 8px;
-  color: #072b1d;
-  background: #e8f6ef;
+  color: #07265c;
+  background: #e1ecff;
   line-height: 1.5;
   font-weight: 750;
+}
+
+.recommendation:empty,
+.memo:empty {
+  display: none;
 }
 
 .memo {
@@ -504,7 +585,7 @@ textarea {
   padding: 14px;
   min-height: 120px;
   border-radius: 8px;
-  background: #f7f9fc;
+  background: #f1f6ff;
   color: #344054;
   line-height: 1.55;
   white-space: pre-wrap;
@@ -624,7 +705,7 @@ textarea {
   border-radius: 6px;
   padding: 8px 10px;
   color: white;
-  background: var(--ink);
+  background: var(--accent);
   text-decoration: none;
   font-weight: 750;
 }
@@ -638,7 +719,7 @@ textarea {
 }
 
 .portal-body {
-  background: #eef3f8;
+  background: var(--paper);
 }
 
 .portal-shell {
@@ -725,8 +806,12 @@ textarea {
 
 @media (max-width: 1180px) {
   .app-shell {
-    grid-template-columns: 280px minmax(0, 1fr);
-    padding-right: 16px;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .right-rail {
+    grid-column: 1 / -1;
+    padding-top: 0;
   }
 
   .anime-analyst {
@@ -768,5 +853,18 @@ textarea {
   .check-main {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .score-table {
+    grid-template-columns: 1fr;
+  }
+
+  .score-table div {
+    border-right: 0;
+    border-bottom: 1px solid rgba(185, 212, 255, 0.24);
+  }
+
+  .score-table div:last-child {
+    border-bottom: 0;
   }
 }

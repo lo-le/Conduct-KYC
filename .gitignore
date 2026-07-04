@@ -1,3 +1,5 @@
-venv 
+venv
 __pycache__/
-.env.example/
+.env
+data/conduct_kyb.db
+data/uk_sanctions_list.csv

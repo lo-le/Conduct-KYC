@@ -1,34 +1,143 @@
 # Conduct KYB Agent
 
-Local hackathon prototype for an event-triggered KYB agent.
+Local hackathon prototype for a manifest-validated KYB agent API.
 
 ## Scenario
 
-GoCardless is onboarding **Barclays Bank UK PLC** for **Direct Debit collection of SME loan repayments**.
+**User:** Barclays Corporate Banking financial institutions KYB
+**Client:** Wise Payments Limited, UK company number `07209813`
+**Product:** Barclays safeguarding cash deposit account
+**Use case:** safeguarding UK customer funds held as cash deposits with Barclays Bank PLC.
 
-The app has three surfaces:
+## Architecture
 
-- Internal compliance console: case queue, checklist, evidence graph, timeline, audit verification and case chat.
-- Client inbox: simulated mailbox for the company being onboarded.
-- Client portal: tokenized intake form opened from the simulated inbox link.
+The app uses SQLite, not the old JSON store.
 
-## Agent shape
+```text
+Compliance UI / Client Portal
+  -> FastAPI backend
+  -> SQLite database
+  -> Agent task API
+  -> External agent worker
+```
 
-The agent is not a freeform chatbot. It runs when the compliance UI or client portal triggers an event:
+Main files:
 
-1. Compliance creates case and sends invite.
-2. Client submits the portal form.
-3. Agent gathers evidence records.
-4. Agent fills checklist items with evidence IDs.
-5. Deterministic validator blocks unsupported checklist claims.
-6. OpenAI writes an internal analyst memo if `OPENAI_API_KEY` is set.
-7. The app routes missing neutral information back to the client or sends regulated-risk items to human review.
+- `data/conduct_kyb.db`: local SQLite database, created on startup.
+- `data/state.legacy.json`: archived old prototype JSON store; no longer used by the app.
+- `compliance_manifest.yaml`: source of truth for criteria, allowed 1-4 answers and risk points.
+- `kyb/store.py`: SQLite schema, duplicate checks, validation and state reconstruction.
+- `app.py`: UI routes, portal routes, compliance API and external agent API.
+- `agent_worker.py`: external agent worker. Polls the Agent API, gathers evidence and submits validated checklist answers.
+
+## Validation Model
+
+The external agent must not send arbitrary scores. It submits:
+
+```json
+{
+  "criteria_id": "entity_identity",
+  "answer_code": 1,
+  "justification": "Companies House evidence verifies the legal entity and active status.",
+  "evidence_ids": ["ev_123"],
+  "confidence": 94,
+  "next_action": "No client action needed."
+}
+```
+
+The backend validates:
+
+- `criteria_id` exists in `compliance_manifest.yaml`
+- `answer_code` is exactly `1`, `2`, `3` or `4`
+- `justification` is present
+- `evidence_ids` exist and belong to the case
+- `answer_code=1` has all required evidence source types
+- agent cannot mark human-review-only criteria as satisfied
+- agent cannot overwrite human-locked answers
+
+The backend derives:
+
+- `answer_value`
+- `risk_points`
+- final risk score
+
+## Answer Codes
+
+```text
+1 = satisfied
+2 = needs_client_info
+3 = needs_human_review
+4 = failed_or_blocked
+```
+
+## Agent API
+
+The worker runs separately and calls these endpoints:
+
+```text
+POST /api/agent/tasks/claim
+GET  /api/agent/cases/{case_id}/context
+POST /api/agent/tasks/{task_id}/evidence
+POST /api/agent/tasks/{task_id}/checklist-answers
+POST /api/agent/tasks/{task_id}/complete
+POST /api/agent/tasks/{task_id}/fail
+```
+
+`agent_worker.py` implements this worker. It never writes to the database directly;
+every checklist answer it submits is re-validated by `kyb/store.py` against the manifest.
+
+All evidence comes from real sources — nothing is simulated or fabricated:
+
+- **Companies House** (profile, filings, PSC, officers): live public API via
+  `COMPANIES_HOUSE_API_KEY` (required).
+- **Sanctions screening**: the official FCDO UK Sanctions List CSV (the single UK
+  designation source since the OFSI list retired on 28 Jan 2026), downloaded to
+  `data/uk_sanctions_list.csv` (24h cache) and name-matched against the entity,
+  active officers and PSCs. Exact + token-subset matching; single-token aliases
+  are excluded to avoid false positives.
+- **FCA register**: live FCA Financial Services Register API via `FCA_API_EMAIL` +
+  `FCA_API_KEY` (free signup at register.fca.org.uk/Developer). Omitted when
+  unconfigured.
+- **Adverse media**: real GDELT global news search (keyless). If the search cannot
+  complete, evidence is omitted — never replaced with a fake negative finding.
+- **PEP screening**: no free public source exists (paid-vendor category), so evidence
+  is always omitted and the criterion routes to human review.
+
+When evidence is omitted, the manifest clamp forces the criterion to
+needs_client_info / needs_human_review — the model cannot mark it satisfied.
+
+This is a real LLM agent, not a rules engine with LLM-flavored text: for every
+non-human-only criterion, the worker sends the gathered evidence to the OpenAI model and
+asks it to decide the `answer_code` (1-4) and write the justification/next_action, grounded
+only in the evidence supplied. `OPENAI_API_KEY` is required; there is no template/rules
+fallback.
+
+The manifest governance constraints are still enforced outside the model. The worker
+clamps invalid model output, and `kyb/store.py` enforces the same constraints again:
+the agent can never self-certify a criterion marked `can_agent_mark_satisfied: false`,
+and it can never mark a criterion satisfied if required evidence is missing. `human_approval`
+is never touched by the agent.
+
+Run the worker with the app already running in another terminal:
+
+```powershell
+python agent_worker.py --once
+python agent_worker.py
+```
+
+Env vars:
+
+- `OPENAI_API_KEY` required, loaded from `.env`
+- `COMPANIES_HOUSE_API_KEY` required
+- `FCA_API_EMAIL` / `FCA_API_KEY` optional; enables live FCA register evidence
+- `OPENAI_MODEL` default `gpt-4.1-mini`
+- `CONDUCT_API_BASE` default `http://127.0.0.1:8081`
+- `AGENT_WORKER_ID`
 
 ## Run
 
 ```powershell
 python -m pip install -r requirements.txt
-$env:OPENAI_API_KEY="your_key_here"
 python app.py
 ```
 
@@ -44,23 +153,12 @@ Client inbox:
 http://127.0.0.1:8081/inbox
 ```
 
-If you do not set `OPENAI_API_KEY`, the app still runs with deterministic local memos and chat fallback.
-
 ## Demo Path
 
-1. Click **Start Barclays case** or **Create case and send invite**.
-2. Open **Client inbox**.
-3. Click **Open client portal**.
-4. Submit the pre-filled Barclays intake.
+1. Create the Wise case.
+2. Open the client inbox.
+3. Open the portal link.
+4. Submit the pre-filled safeguarding-account intake.
 5. Return to the compliance console.
-6. Review the updated checklist, evidence graph, timeline, memo and recommendation.
-7. Click **Verify audit chain**.
-8. Ask the case chat: `Why is this high risk?`
-
-## Important Controls
-
-- The agent cannot mark a checklist item as satisfied without evidence IDs.
-- Sanctions/suspicion-related issues are internal-only and never exposed in client outreach.
-- Regulated financial-services use cases require human approval.
-- Final approval or rejection is never delegated to the agent.
-- Local evidence and audit data is stored in `data/state.json`.
+6. The case will show a queued agent task.
+7. Run `python agent_worker.py --once` so the external worker can claim the task and submit validated evidence/answers through the API.

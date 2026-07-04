@@ -1,0 +1,151 @@
+version: 1
+name: Barclays safeguarding account KYB manifest
+scenario:
+  institution: Barclays Corporate Banking
+  client: Wise Payments Limited
+  company_number: "07209813"
+  product: Safeguarding cash deposit account
+  use_case: Wise safeguards UK customer funds with Barclays Bank PLC as a cash deposit safeguarding institution
+risk_model:
+  base_product_risk: 6
+  base_customer_risk: 6
+  base_jurisdiction_risk: 0
+  low_max: 30
+  medium_max: 64
+answers:
+  1:
+    value: satisfied
+    label: Satisfied
+    default_risk_points: 0
+  2:
+    value: needs_client_info
+    label: Needs client information
+    default_risk_points: 6
+  3:
+    value: needs_human_review
+    label: Needs human review
+    default_risk_points: 5
+  4:
+    value: failed_or_blocked
+    label: Failed or blocked
+    default_risk_points: 25
+criteria:
+  - id: entity_identity
+    label: Legal entity identity
+    question: Can Wise Payments Limited's legal name, company number, registered office, type and active status be verified?
+    regulation: MLR 2017 Reg. 28 customer due diligence; JMLSG corporate customer identification
+    required_evidence_for_satisfied:
+      - companies_house_profile
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 6, 3: 4, 4: 30}
+  - id: company_good_standing
+    label: Company good standing
+    question: Is the company active with acceptable filing and confirmation-statement signals?
+    regulation: Risk-based CDD record under MLR 2017 Reg. 28
+    required_evidence_for_satisfied:
+      - companies_house_profile
+      - filing_history
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 5, 3: 4, 4: 20}
+  - id: regulatory_authorisation
+    label: FCA authorisation
+    question: Is Wise Payments Limited authorised or registered for the payment/e-money activity relevant to safeguarding funds?
+    regulation: MLR 2017 Reg. 28; FCA register verification
+    required_evidence_for_satisfied:
+      - fca_register
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 6, 3: 5, 4: 35}
+  - id: safeguarding_disclosure
+    label: Safeguarding disclosure
+    question: Is there public/client evidence that Wise safeguards customer funds and uses Barclays Bank PLC as a cash deposit institution?
+    regulation: Electronic Money Regulations safeguarding controls; MLR 2017 nature and purpose
+    required_evidence_for_satisfied:
+      - safeguarding_disclosure
+      - client_submission
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 6, 3: 5, 4: 25}
+  - id: product_purpose
+    label: Product purpose
+    question: Is the Barclays product limited to safeguarding cash deposits for customer funds, not lending, FX dealing, or third-party payment processing by Barclays?
+    regulation: MLR 2017 Reg. 28 purpose and intended nature of relationship
+    required_evidence_for_satisfied:
+      - client_submission
+      - product_policy
+    can_agent_mark_satisfied: false
+    scoring: {1: 0, 2: 6, 3: 4, 4: 25}
+  - id: ownership_control
+    label: Ownership and control
+    question: Can ownership/control and relevant officers/signatories be identified for screening?
+    regulation: MLR 2017 Reg. 28 beneficial owner identification; PSC regime
+    required_evidence_for_satisfied:
+      - psc_register
+      - officers_register
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 8, 3: 5, 4: 30}
+  - id: business_activity
+    label: Business activity verification
+    question: Does the client's stated activity align with Companies House, FCA registration and public Wise disclosures?
+    regulation: MLR 2017 Reg. 28 nature and purpose of relationship
+    required_evidence_for_satisfied:
+      - companies_house_profile
+      - client_submission
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 5, 3: 4, 4: 20}
+  - id: uk_jurisdiction
+    label: UK jurisdiction focus
+    question: Is the Barclays relationship scoped to UK Wise Payments Limited and UK safeguarding cash deposits?
+    regulation: Risk-based AML jurisdiction assessment
+    required_evidence_for_satisfied:
+      - client_submission
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 5, 3: 4, 4: 20}
+  - id: sanctions_screening
+    label: Sanctions screening
+    question: Have the entity and key connected parties been screened for sanctions exposure?
+    regulation: UK financial sanctions obligations; MLR 2017 screening controls
+    required_evidence_for_satisfied:
+      - sanctions_screening
+    can_agent_mark_satisfied: true
+    hard_stop_on_answer: 4
+    scoring: {1: 0, 2: 8, 3: 6, 4: 100}
+  - id: pep_screening
+    label: PEP screening
+    question: Have relevant directors/controllers/signatories been screened for PEP/RCA exposure?
+    regulation: MLR 2017 Reg. 35 politically exposed persons
+    required_evidence_for_satisfied:
+      - pep_screening
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 5, 3: 5, 4: 20}
+  - id: adverse_media
+    label: Adverse media
+    question: Has credible adverse media been checked for the client and material connected parties?
+    regulation: Risk-based AML CDD and EDD assessment
+    required_evidence_for_satisfied:
+      - adverse_media
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 5, 3: 6, 4: 25}
+  - id: source_of_funds
+    label: Source of funds
+    question: Is the source of funds understood as safeguarded customer balances received through Wise's regulated payment/e-money business?
+    regulation: MLR 2017 Reg. 28 purpose and ongoing monitoring
+    required_evidence_for_satisfied:
+      - client_submission
+      - safeguarding_disclosure
+    can_agent_mark_satisfied: false
+    scoring: {1: 0, 2: 6, 3: 4, 4: 25}
+  - id: client_notice_consent
+    label: Client notice and consent
+    question: Has the client accepted automated checks, confidentiality and contact-for-more-information wording?
+    regulation: UK GDPR transparency and lawful processing notice
+    required_evidence_for_satisfied:
+      - client_submission
+    can_agent_mark_satisfied: true
+    scoring: {1: 0, 2: 6, 3: 4, 4: 20}
+  - id: human_approval
+    label: Human compliance approval
+    question: Has an analyst or senior approver made the final Barclays onboarding decision?
+    regulation: Risk-based governance; no autonomous final approval or rejection
+    required_evidence_for_satisfied: []
+    can_agent_mark_satisfied: false
+    human_only: true
+    scoring: {1: 0, 2: 0, 3: 2, 4: 25}

@@ -31,7 +31,7 @@ async function renderInbox() {
           <strong>${escapeHtml(m.subject)}</strong>
           <span>${new Date(m.created_at).toLocaleString()}</span>
         </div>
-        <p class="muted">To: ${escapeHtml(m.to)}</p>
+        <p class="muted">To: ${escapeHtml(m.recipient_email)}</p>
         <pre>${escapeHtml(m.body)}</pre>
         ${m.portal_link ? `<a class="portal-link" href="${m.portal_link}" target="_blank" rel="noreferrer">Open secure KYB portal</a>` : ""}
       </article>
