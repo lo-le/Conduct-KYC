@@ -1,0 +1,12 @@
+.env
+.vercel
+.git
+venv
+__pycache__
+*.pyc
+data/*.db
+data/*.db_old
+data/*.log
+data/uk_sanctions_list.csv
+data/state.legacy.json
+data/state.json

@@ -6,7 +6,7 @@
       "company_number": "09740322",
       "service_requested": "GoCardless Direct Debit collection",
       "use_case": "Scheduled SME loan repayment collection",
-      "analyst_email": "enterprise-kyb@gocardless.example",
+      "analyst_email": "enterprise-kyb@barclays.example",
       "status": "needs_human_review",
       "portal_token": "UJhQo3vn7oVHojGHsbshgMAf",
       "created_at": "2026-07-02T18:52:02+00:00",

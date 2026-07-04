@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+import os
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
@@ -13,10 +14,11 @@ from kyb.store import SQLiteStore, ValidationError
 
 
 ROOT = Path(__file__).parent
-DB_PATH = ROOT / "data" / "conduct_kyb.db"
+DB_PATH = Path("/tmp/conduct_kyb.db") if os.getenv("VERCEL") else ROOT / "data" / "conduct_kyb.db"
 MANIFEST_PATH = ROOT / "compliance_manifest.yaml"
 
 api = FastAPI(title="Conduct KYB Agent", version="3.0")
+app = api
 api.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 
 manifest = ComplianceManifest(MANIFEST_PATH)
