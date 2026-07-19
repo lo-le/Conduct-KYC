@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Conduct KYB Agent</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=20260719-agent-loading" />
   </head>
   <body>
     <img class="anime-analyst" src="/static/anime-analyst.png" alt="Anime compliance analyst" />
@@ -33,14 +33,11 @@
             <p class="eyebrow">Manifest-validated agent API</p>
             <h2 id="page-title">Barclays KYB Console</h2>
           </div>
-          <div class="top-actions">
-            <a class="secondary link-button" href="/inbox" target="_blank" rel="noreferrer">Open client inbox</a>
-          </div>
         </header>
 
         <section id="home-view" class="empty-workspace panel">
           <p class="eyebrow">No case selected</p>
-          <h3>Create a case from the right panel to send the client intake link.</h3>
+          <h3>Create a case from the taskbar to send the client intake link.</h3>
           <p>Open the Wise inbox, follow the portal link, and submit the intake before running the agent.</p>
         </section>
 
@@ -51,29 +48,8 @@
               <h3 id="case-title"></h3>
               <p id="case-subtitle" class="muted"></p>
             </div>
-          </div>
-
-          <div class="metrics-grid">
-            <div class="metric panel">
-              <span>Risk score</span>
-              <strong id="risk-score">0</strong>
-              <small id="risk-band">Not started</small>
-            </div>
-            <div class="metric panel">
-              <span>Case state</span>
-              <strong id="case-status">Draft</strong>
-              <small id="case-updated">-</small>
-            </div>
-            <div class="metric panel">
-              <span>Open items</span>
-              <strong id="open-items">0</strong>
-              <small>client, agent or human review</small>
-            </div>
-            <div class="metric panel">
-              <span>Agent API</span>
-              <strong id="openai-state">Queued</strong>
-              <small>external worker reads/writes through API</small>
-            </div>
+            <a id="company-info-source" class="small-note" href="#" target="_blank" rel="noreferrer"></a>
+            <div id="company-info-table" class="company-info-strip"></div>
           </div>
 
           <div class="single-grid">
@@ -112,35 +88,109 @@
           </section>
         </section>
       </main>
+    </div>
 
-      <aside class="right-rail">
-        <section class="panel compact">
+    <div id="new-case-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="new-case-title">
+      <section class="modal-window panel compact">
+        <div class="modal-titlebar">
+          <h2 id="new-case-title">New Case</h2>
+          <button id="close-new-case" class="window-button" type="button">X</button>
+        </div>
+        <div class="modal-body">
           <div class="panel-head">
-            <h2>New Case</h2>
+            <h2>Client Intake Invite</h2>
           </div>
           <form id="new-case-form" class="stack">
             <label>
-              Company
-              <input name="company_name" value="Wise Payments Limited" readonly />
+              Company number
+              <input id="company-number" name="company_number" value="07209813" autocomplete="off" />
+              <span id="company-lookup-status" class="small-note"></span>
             </label>
             <label>
-              Company number
-              <input name="company_number" value="07209813" readonly />
+              Company
+              <input id="company-name" name="company_name" value="Wise Payments Limited" readonly />
             </label>
             <label>
               Requested service
-              <input name="service_requested" value="Barclays safeguarding cash deposit account" readonly />
+              <select id="service-select" name="service_requested">
+                <option value="Barclays safeguarding cash deposit account" selected>Barclays safeguarding cash deposit account</option>
+                <option value="Business current account">Business current account</option>
+                <option value="Client money account">Client money account</option>
+                <option value="Merchant acquiring services">Merchant acquiring services</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label id="other-service-wrap" class="hidden">
+              Other service
+              <input id="other-service" name="other_service" value="" />
             </label>
             <label>
               Use case
-              <input name="use_case" value="Safeguarding UK customer funds held as cash deposits with Barclays Bank PLC" readonly />
+              <textarea name="use_case" rows="4">Safeguarding UK customer funds held as cash deposits with Barclays Bank PLC</textarea>
             </label>
             <button type="submit" class="primary">Create case and send invite</button>
+            <p id="new-case-result" class="form-result" aria-live="polite"></p>
           </form>
-        </section>
-      </aside>
+        </div>
+      </section>
     </div>
 
-    <script src="/static/app.js"></script>
+    <div id="delete-case-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="delete-case-title">
+      <section class="modal-window panel compact warning-window">
+        <div class="modal-titlebar">
+          <h2 id="delete-case-title">Delete Case</h2>
+          <button id="close-delete-case" class="window-button" type="button">X</button>
+        </div>
+        <div class="modal-body">
+          <p id="delete-case-message" class="warning-copy"></p>
+          <div class="modal-actions">
+            <button id="confirm-delete-case" class="danger-button" type="button">Delete</button>
+            <button id="cancel-delete-case" class="secondary" type="button">Cancel</button>
+          </div>
+          <p id="delete-case-result" class="form-result" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="taskbar">
+      <div class="taskbar-status">
+        <div class="taskbar-cell risk-cell">
+          <span id="risk-light" class="risk-light neutral"></span>
+          <span>Risk</span>
+          <strong id="risk-score">-</strong>
+          <small id="risk-band">Unassessed</small>
+        </div>
+        <div id="readiness-warning" class="taskbar-cell warning-cell hidden">
+          <span class="warning-sign">!</span>
+          <strong id="warning-text">Info needed</strong>
+        </div>
+        <div class="taskbar-cell">
+          <span>Open</span>
+          <strong id="open-items">-</strong>
+        </div>
+        <div class="taskbar-cell">
+          <span>State</span>
+          <strong id="case-status">No case</strong>
+        </div>
+        <div class="taskbar-cell">
+          <span>Updated</span>
+          <small id="case-updated">-</small>
+        </div>
+        <div id="agent-api-cell" class="taskbar-cell">
+          <span>Agent API</span>
+          <strong id="openai-state">Idle</strong>
+        </div>
+      </div>
+      <nav class="taskbar-actions" aria-label="Taskbar actions">
+        <button id="home-btn" class="taskbar-button" type="button">Home</button>
+        <button id="inbox-btn" class="taskbar-button" type="button"><span aria-hidden="true">[@]</span> Inbox</button>
+        <button id="new-case-btn" class="taskbar-button" type="button">New Case</button>
+        <button class="taskbar-button dormant" type="button">Phone</button>
+        <button class="taskbar-button dormant" type="button">Settings</button>
+        <button class="taskbar-button dormant" type="button">More</button>
+      </nav>
+    </footer>
+
+    <script src="/static/app.js?v=20260719-agent-loading"></script>
   </body>
 </html>

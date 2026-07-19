@@ -250,6 +250,15 @@ class SQLiteStore:
                 return None
             return self._case_state(conn, row["id"])
 
+    def delete_case(self, case_id: str) -> bool:
+        with self.lock, self._connect() as conn:
+            row = conn.execute("SELECT company_name FROM cases WHERE id = ?", (case_id,)).fetchone()
+            if not row:
+                return False
+            self._append_audit_locked(conn, case_id, "case_deleted", f"Deleted case for {row['company_name']}.")
+            conn.execute("DELETE FROM cases WHERE id = ?", (case_id,))
+            return True
+
     def state(self) -> dict[str, Any]:
         with self.lock, self._connect() as conn:
             case_rows = conn.execute("SELECT id FROM cases ORDER BY updated_at DESC").fetchall()
@@ -665,11 +674,14 @@ class SQLiteStore:
                 "base_jurisdiction_risk": self.manifest.risk_model.get("base_jurisdiction_risk", 0),
                 "checklist_points": 0,
                 "blockers": [],
+                "review_items": 0,
+                "pending_items": 0,
+                "unknown_items": len(checklist),
             }
         base_product = int(self.manifest.risk_model.get("base_product_risk", 0))
         base_customer = int(self.manifest.risk_model.get("base_customer_risk", 0))
         base_jurisdiction = int(self.manifest.risk_model.get("base_jurisdiction_risk", 0))
-        checklist_points = sum(int(item["risk_points"] or 0) for item in answered)
+        checklist_points = sum(int(item["risk_points"] or 0) for item in answered if item["answer_code"] == 4)
         score = min(100, base_product + base_customer + base_jurisdiction + checklist_points)
         blockers = [item["label"] for item in answered if item["answer_code"] == 4]
         if blockers or score > int(self.manifest.risk_model.get("medium_max", 64)):
@@ -689,6 +701,7 @@ class SQLiteStore:
             "blockers": blockers,
             "review_items": len([item for item in answered if item["answer_code"] == 3]),
             "pending_items": len([item for item in answered if item["answer_code"] == 2]),
+            "unknown_items": len([item for item in checklist if item["answer_code"] is None]),
         }
 
     def _validate_evidence_payload(self, record: dict[str, Any]) -> list[str]:
@@ -755,12 +768,17 @@ class SQLiteStore:
             "criteria_id": criteria_id,
             "answer_code": answer_code,
             "answer_value": self.manifest.answer_value(answer_code),
-            "risk_points": self.manifest.risk_points(criteria_id, answer_code),
+            "risk_points": self._risk_points_for_answer(criteria_id, answer_code),
             "confidence": confidence,
             "justification": justification,
             "next_action": next_action,
             "evidence_ids": evidence_ids,
         }
+
+    def _risk_points_for_answer(self, criteria_id: str, answer_code: int) -> int:
+        if answer_code in (2, 3):
+            return 0
+        return self.manifest.risk_points(criteria_id, answer_code)
 
     def _answer_row(self, conn: sqlite3.Connection, answer_id: str) -> dict[str, Any]:
         row = conn.execute("SELECT * FROM checklist_answers WHERE id = ?", (answer_id,)).fetchone()

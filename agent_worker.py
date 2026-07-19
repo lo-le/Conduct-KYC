@@ -34,7 +34,7 @@ Env vars:
 
     CONDUCT_API_BASE          base URL of the running app (default http://127.0.0.1:8081)
     AGENT_WORKER_ID           worker identity sent to /api/agent/tasks/claim
-    OPENAI_API_KEY            required; no non-LLM fallback for checklist decisions
+    OPENAI_API_KEY            required
     OPENAI_MODEL              default gpt-4.1-mini
     COMPANIES_HOUSE_API_KEY   required; no simulated fallback for Companies House evidence
     FCA_API_EMAIL             optional; enables live FCA register evidence
@@ -73,8 +73,7 @@ def _require_openai_client() -> OpenAI:
     if not api_key:
         raise ConfigurationError(
             "OPENAI_API_KEY is not set. This agent requires a live OpenAI model to reason over "
-            "evidence and decide checklist answers - there is no non-LLM fallback. Set OPENAI_API_KEY "
-            "in .env or the environment before running agent_worker.py."
+            "Set OPENAI_API_KEY in .env or the environment before running agent_worker.py."
         )
     return OpenAI(api_key=api_key)
 
@@ -87,8 +86,7 @@ class CompaniesHouseClient:
     """Thin client for the real Companies House public data API.
 
     Auth is HTTP Basic with the API key as the username and an empty password
-    (https://developer.company-information.service.gov.uk/). No key, no client -
-    there is no simulated fallback once one is configured.
+    (https://developer.company-information.service.gov.uk/).
     """
 
     BASE_URL = "https://api.company-information.service.gov.uk"
@@ -575,17 +573,7 @@ SOURCE_GENERATORS: dict[str, Callable[[dict[str, Any], "CompaniesHouseClient"], 
 
 
 # ---------------------------------------------------------------------------
-# Answer decision - the LLM does the actual reasoning over the evidence.
-#
-# There is no non-LLM fallback: this agent's entire value proposition is an
-# LLM reading the gathered evidence and judging whether it supports each
-# manifest criterion. What IS rule-based is a thin, non-negotiable clamp
-# applied after the model answers, enforcing the manifest's governance
-# constraints (an analyst can't let a bot "talk its way" into approving a
-# criterion it isn't authorised to self-certify, or into satisfying a
-# criterion when required evidence is simply missing). The backend
-# (kyb/store.py) enforces the same constraints again server-side, so the
-# clamp here is belt-and-braces, not the source of truth.
+# Answer decision - the LLM does the actual reasoning over the evidence. It should be constrained to the currently available data.
 # ---------------------------------------------------------------------------
 
 def _clamp_answer_code(criterion: dict[str, Any], llm_code: int, missing_types: list[str]) -> tuple[int, str | None]:
@@ -603,8 +591,7 @@ def _clamp_answer_code(criterion: dict[str, Any], llm_code: int, missing_types: 
 
 
 def _call_with_rate_limit_retry(call: Callable[..., Any], kwargs: dict[str, Any], max_attempts: int = 6) -> Any:
-    """Retry on 429s with backoff. This is patience with the mandatory OpenAI call, not an
-    alternative to it - after max_attempts a persistent RateLimitError still propagates."""
+    """Retry on 429s with backoff. After max_attempts a persistent RateLimitError still propagates."""
     from openai import RateLimitError
 
     delay = 5.0
@@ -844,7 +831,12 @@ class AgentWorker:
     def run_forever(self, interval: float) -> None:
         log.info("Agent worker %s polling %s every %.1fs", self.worker_id, self.base_url, interval)
         while True:
-            worked = self.run_once()
+            try:
+                worked = self.run_once()
+            except requests.RequestException as exc:
+                log.warning("Agent worker poll failed (%s); retrying in %.1fs", exc, interval)
+                time.sleep(interval)
+                continue
             if not worked:
                 time.sleep(interval)
 

@@ -3,10 +3,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 import os
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+import requests
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 from kyb.manifest import ComplianceManifest
@@ -14,6 +17,7 @@ from kyb.store import SQLiteStore, ValidationError
 
 
 ROOT = Path(__file__).parent
+load_dotenv(ROOT / ".env")
 DB_PATH = Path("/tmp/conduct_kyb.db") if os.getenv("VERCEL") else ROOT / "data" / "conduct_kyb.db"
 MANIFEST_PATH = ROOT / "compliance_manifest.yaml"
 
@@ -109,6 +113,115 @@ def _client_email(case: dict[str, Any]) -> str:
     return submission.get("contact_email") or "safeguarding@wise.example"
 
 
+def _companies_house_profile(company_number: str) -> dict[str, Any]:
+    clean_number = company_number.strip().upper()
+    if not clean_number:
+        raise HTTPException(status_code=400, detail="company number is required")
+    api_key = os.getenv("COMPANIES_HOUSE_API_KEY")
+    if not api_key:
+        if clean_number == WISE_CASE["company_number"]:
+            return {
+                "company_name": WISE_CASE["company_name"],
+                "company_number": WISE_CASE["company_number"],
+                "company_status": "active",
+                "date_of_creation": "",
+                "type": "",
+                "sic_codes": [],
+                "registered_office_address": {},
+                "source_url": f"https://find-and-update.company-information.service.gov.uk/company/{WISE_CASE['company_number']}",
+            }
+        raise HTTPException(status_code=503, detail="COMPANIES_HOUSE_API_KEY is required for company lookup")
+    response = requests.get(
+        f"https://api.company-information.service.gov.uk/company/{clean_number}",
+        auth=(api_key, ""),
+        timeout=20,
+    )
+    if response.status_code == 404:
+        raise HTTPException(status_code=404, detail="company number not found at Companies House")
+    if response.status_code == 401:
+        raise HTTPException(status_code=503, detail="Companies House API key was rejected")
+    response.raise_for_status()
+    data = response.json()
+    return {
+        "company_name": data.get("company_name") or clean_number,
+        "company_number": data.get("company_number") or clean_number,
+        "company_status": data.get("company_status") or "",
+        "company_type": data.get("type") or "",
+        "date_of_creation": data.get("date_of_creation") or "",
+        "sic_codes": data.get("sic_codes") or [],
+        "registered_office_address": data.get("registered_office_address") or {},
+        "source_url": f"https://find-and-update.company-information.service.gov.uk/company/{data.get('company_number', clean_number)}",
+    }
+
+
+def _companies_house_psc(company_number: str) -> dict[str, Any]:
+    clean_number = company_number.strip().upper()
+    api_key = os.getenv("COMPANIES_HOUSE_API_KEY")
+    if not api_key:
+        return {"items": [], "unavailable_reason": "COMPANIES_HOUSE_API_KEY is required for PSC lookup"}
+    response = requests.get(
+        f"https://api.company-information.service.gov.uk/company/{clean_number}/persons-with-significant-control",
+        auth=(api_key, ""),
+        timeout=20,
+    )
+    if response.status_code == 404:
+        return {"items": []}
+    if response.status_code == 401:
+        raise HTTPException(status_code=503, detail="Companies House API key was rejected")
+    response.raise_for_status()
+    return response.json()
+
+
+def _format_address(address: dict[str, Any]) -> str:
+    parts = [
+        address.get("premises"),
+        address.get("address_line_1"),
+        address.get("address_line_2"),
+        address.get("locality"),
+        address.get("region"),
+        address.get("postal_code"),
+        address.get("country"),
+    ]
+    return ", ".join(part for part in parts if part) or "Not available"
+
+
+def _format_controlling_parties(psc_data: dict[str, Any]) -> str:
+    if psc_data.get("unavailable_reason"):
+        return psc_data["unavailable_reason"]
+    items = psc_data.get("items") or []
+    if not items:
+        return "No active PSC entries returned"
+    descriptions = []
+    for item in items[:6]:
+        name = item.get("name") or item.get("description") or "Unnamed PSC"
+        controls = ", ".join(item.get("natures_of_control") or [])
+        descriptions.append(f"{name}{f' ({controls})' if controls else ''}")
+    if len(items) > 6:
+        descriptions.append(f"+{len(items) - 6} more")
+    return "; ".join(descriptions)
+
+
+def _company_info_rows(company_number: str) -> dict[str, Any]:
+    profile = _companies_house_profile(company_number)
+    psc_data = _companies_house_psc(profile["company_number"])
+    year_founded = profile.get("date_of_creation", "")[:4] or "Not available"
+    sic_codes = ", ".join(profile.get("sic_codes") or []) or "Not listed"
+    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return {
+        "source_name": "Company House page",
+        "source_url": profile["source_url"],
+        "fetched_at": fetched_at,
+        "rows": [
+            {"label": "Founded", "value": year_founded},
+            {"label": "Status", "value": profile.get("company_status") or "Not available"},
+            {"label": "Type", "value": profile.get("company_type") or profile.get("type") or "Not available"},
+            {"label": "Activity", "value": sic_codes},
+            {"label": "Control", "value": _format_controlling_parties(psc_data)},
+            {"label": "Registered office", "value": _format_address(profile.get("registered_office_address") or {})},
+        ],
+    }
+
+
 def _invite_body(case: dict[str, Any], portal_link: str) -> str:
     return (
         f"Hello,\n\n"
@@ -147,6 +260,11 @@ def compliance_manifest() -> dict[str, Any]:
     return manifest.raw
 
 
+@api.get("/api/companies-house/{company_number}")
+def companies_house_lookup(company_number: str) -> dict[str, Any]:
+    return _companies_house_profile(company_number)
+
+
 @api.get("/api/audit/verify")
 def verify_audit() -> dict[str, Any]:
     return store.verify_audit_chain()
@@ -154,11 +272,12 @@ def verify_audit() -> dict[str, Any]:
 
 @api.post("/api/cases")
 def create_case(payload: CaseCreate, request: Request) -> dict[str, Any]:
+    profile = _companies_house_profile(payload.company_number)
     case = store.create_case(
-        company_name=WISE_CASE["company_name"],
-        company_number=WISE_CASE["company_number"],
-        service_requested=WISE_CASE["service_requested"],
-        use_case=WISE_CASE["use_case"],
+        company_name=profile["company_name"],
+        company_number=profile["company_number"],
+        service_requested=payload.service_requested,
+        use_case=payload.use_case,
         analyst_email=payload.analyst_email,
     )
     if payload.send_invite and not case.get("duplicate"):
@@ -173,6 +292,21 @@ def get_case(case_id: str) -> dict[str, Any]:
     if not case:
         raise HTTPException(status_code=404, detail="case not found")
     return case
+
+
+@api.delete("/api/cases/{case_id}")
+def delete_case(case_id: str) -> dict[str, Any]:
+    if not store.delete_case(case_id):
+        raise HTTPException(status_code=404, detail="case not found")
+    return {"deleted": True, "case_id": case_id}
+
+
+@api.get("/api/cases/{case_id}/company-info")
+def case_company_info(case_id: str) -> dict[str, Any]:
+    case = store.get_case(case_id)
+    if not case:
+        raise HTTPException(status_code=404, detail="case not found")
+    return _company_info_rows(case["company_number"])
 
 
 @api.post("/api/cases/{case_id}/invite")

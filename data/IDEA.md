@@ -1,1 +1,0 @@
-This is a hackathon submission project for the Imperial Agentic 2026 Hackathon sponsored by Conduct AI for the Conduct track where a tedious manual and timeconsuming process should be automated to save a huge amount of time. The detalis are also in the project files.

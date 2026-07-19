@@ -24,7 +24,6 @@ Compliance UI / Client Portal
 Main files:
 
 - `data/conduct_kyb.db`: local SQLite database, created on startup.
-- `data/state.legacy.json`: archived old prototype JSON store; no longer used by the app.
 - `compliance_manifest.yaml`: source of truth for criteria, allowed 1-4 answers and risk points.
 - `kyb/store.py`: SQLite schema, duplicate checks, validation and state reconstruction.
 - `app.py`: UI routes, portal routes, compliance API and external agent API.

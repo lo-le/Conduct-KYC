@@ -29,13 +29,13 @@ async function init() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  result.textContent = "Submitting and queuing agent task...";
+  result.textContent = "Submitting to compliance...";
   try {
     await api(`/api/portal/${window.PORTAL_TOKEN}/submit`, {
       method: "POST",
       body: JSON.stringify(data(form)),
     });
-    result.textContent = "Submitted. Barclays has received the intake and an agent task has been queued.";
+    result.textContent = "Submitted. Barclays has received the intake.";
   } catch (error) {
     result.textContent = error.message;
   }
